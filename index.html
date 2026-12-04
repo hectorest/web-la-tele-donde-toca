@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La tele donde toca</title>
+<meta name="description" content="Prueba la tele en tu pared antes de taladrar: dónde hacer los agujeros, a qué altura, desde el sofá y con el sol de cada hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: cercano, con humor, de obra casera bien hecha
+   IDEA el plano de alzado de un instalador: la pared del salón con sus cotas y los cuatro agujeros
+   PICTURE el salón dibujado en plano (pared crema, sol por la ventana, tele de marca, cotas y lupa con los 4 agujeros) + el móvil con el vídeo promo
+   COLOUR cobalto #1240e0 dominante en bandas, crema de pared y madera de suelo como apoyo, verde ok / rojo aviso / amarillo sol de acento
+   TYPE Space Grotesk (títulos) + Inter (texto)
+   LAYOUT portátil: banda cobalto con título a la izquierda y móvil a la derecha, la pared a todo el ancho debajo; móvil: título, móvil, pared */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#17171f,#e8ecff);--muted:light-dark(#555b6e,#a3abc8);--pale:light-dark(#eef2ff,#141a33);--line:light-dark(#d6dbee,#283052);--cob:#1240e0;--cobt:light-dark(#1240e0,#9db0ff);--ok:#22a55b;--bad:#e5484d;--sun:#ffc23d}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:700}
+h3{font-size:21px;font-weight:600;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.cob{background:var(--cob);color:#fff}
+.lead{font-size:17px;color:var(--muted);max-width:62ch;margin-top:14px}
+.cob .lead{color:#dfe6ff}
+/* barra */
+nav{position:sticky;top:0;z-index:5;background:var(--cob);color:#fff;padding:10px max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.18)}
+nav .in{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+.pill{background:#fff;color:var(--cob);font:700 16px 'Space Grotesk',sans-serif;padding:6px 12px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-right:auto;font-size:15px}
+.links a{text-decoration:none;opacity:.9;padding:10px 0}
+.links a:hover{opacity:1;text-decoration:underline}
+.lang{display:flex;gap:6px}
+.lb{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 10px;border-radius:8px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.lb:hover{background:rgba(255,255,255,.14)}
+.lb[aria-pressed=true]{background:#fff;color:var(--cob);border-color:#fff}
+.flag{width:24px;height:16px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px;border-radius:10px;font:600 17px Inter,sans-serif;text-decoration:none;cursor:pointer;border:2px solid #fff;white-space:nowrap}
+.btn.w{background:#fff;color:var(--cob)}
+.btn.o{background:transparent;color:#fff}
+.btn.w:hover{background:#e6ecff}
+.btn.o:hover{background:rgba(255,255,255,.12)}
+.btn.c{background:var(--cob);color:#fff;border-color:var(--cob)}
+/* portada */
+.hero{padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:center}
+@media(min-width:860px){.hgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr)}}
+.hero h1{font-size:clamp(48px,8vw,92px);font-weight:700}
+.hero .slog{font:600 clamp(22px,2.8vw,30px)/1.15 'Space Grotesk',sans-serif;margin-top:14px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.note{font-size:14px;color:#dfe6ff;margin-top:14px}
+.phone{justify-self:center;width:min(100%,260px);aspect-ratio:9/17.5;border-radius:34px;background:#17171f;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.screen{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#f4ecdd}
+.screen svg,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:0;background:var(--cob);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.play svg{position:static;width:28px;height:28px}
+.vmsg{position:absolute;left:10px;right:10px;bottom:12px;background:rgba(23,23,31,.88);color:#fff;font-size:13px;padding:8px 10px;border-radius:10px;display:none}
+.wall{margin-top:clamp(28px,4vw,48px);margin-inline:calc(-1 * max(5vw,16px))}
+.wall svg{display:block;width:100%;height:auto}
+.wall text{font-family:'Space Grotesk',sans-serif;font-weight:600;paint-order:stroke;stroke:#f4ecdd;stroke-width:8px;stroke-linejoin:round}
+.hole{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hole{animation:none}html{scroll-behavior:auto}}
+/* casos */
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.arrows{display:flex;gap:8px}
+.ar{width:48px;height:48px;border-radius:50%;border:2px solid var(--cobt);background:transparent;color:var(--cobt);font-size:22px;cursor:pointer}
+.ar:hover{background:var(--pale)}
+.cases{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 2px 12px;scrollbar-width:thin}
+.case{flex:0 0 min(78vw,270px);scroll-snap-align:start;display:flex;flex-direction:column;gap:10px}
+.thumb{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#f4ecdd}
+.thumb svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.thumb .play{top:62%;width:60px;height:60px}
+.thumb .cap{position:absolute;left:0;right:0;top:0;background:var(--cob);color:#fff;text-align:left;padding:16px 16px 14px;font:700 22px/1.08 'Space Grotesk',sans-serif;letter-spacing:-.01em}
+.thumb .cap small{display:block;font:500 14px/1.3 Inter,sans-serif;opacity:.9;margin-top:6px;letter-spacing:0}
+.case p{font-size:15px;color:var(--muted)}
+.case .dur{font-size:13px;color:var(--muted);font-weight:600}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,420px)}
+dialog::backdrop{background:rgba(10,13,24,.82)}
+.dlg{position:relative;width:min(92vw,400px);aspect-ratio:9/16;max-height:86vh;border-radius:20px;overflow:hidden;background:#17171f}
+.dlg video{width:100%;height:100%;display:block}
+.dlg .vmsg{display:none}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#17171f;font-size:22px;cursor:pointer;z-index:2}
+/* cómo funciona */
+.feats{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px;margin-top:32px}
+@media(min-width:760px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.feat{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--line);align-items:start}
+.feat svg{width:76px;height:76px;border-radius:14px;background:var(--pale)}
+.feat p{color:var(--muted);margin-top:6px}
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:36px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.step{background:var(--pale);border-radius:16px;padding:22px}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--cob);color:#fff;font:700 19px 'Space Grotesk',sans-serif;margin-bottom:14px}
+.step p{color:var(--muted);margin-top:6px}
+/* para quién */
+.who{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:32px}
+@media(min-width:760px){.who{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.who svg{width:96px;height:96px;display:block;margin-bottom:14px}
+.who p{color:var(--muted);margin-top:8px}
+.who q{display:block;margin-top:12px;font-weight:600;color:var(--ink);quotes:"«" "»"}
+/* preguntas */
+.faq{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 48px;margin-top:28px}
+@media(min-width:860px){.faq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details{border-top:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font:600 18px/1.3 'Space Grotesk',sans-serif;padding:14px 30px 14px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:26px;color:var(--cobt)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);padding:0 0 16px}
+/* cierre */
+.end{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:center}
+@media(min-width:760px){.end{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.end svg{width:100%;max-width:440px;height:auto;justify-self:center}
+.end h2{font-size:clamp(40px,6vw,72px)}
+.by{font:600 20px 'Space Grotesk',sans-serif;margin-top:18px;opacity:.95}
+footer{background:#0b1d6e;color:#dfe6ff;padding:22px max(5vw,16px);font-size:14px}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:600px){.phone{width:min(100%,210px)}.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none}.lb span{display:none}.lb{padding:0 8px}.btn{height:48px;padding:0 18px;font-size:16px}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal">
+ <div class="in">
+  <a class="pill" href="#inicio" data-va="La tele on toca">La tele donde toca</a>
+  <div class="links">
+   <a href="#casos" data-va="Casos">Casos</a>
+   <a href="#como" data-va="Com funciona">Cómo funciona</a>
+   <a href="#quien" data-va="Per a qui">Para quién</a>
+   <a href="#preguntas" data-va="Preguntes">Preguntas</a>
+  </div>
+  <div class="lang" role="group" aria-label="Idioma / Llengua">
+   <button class="lb" data-lang="es" lang="es" aria-pressed="true" aria-label="Castellano"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg><span>Castellano</span></button>
+   <button class="lb" data-lang="va" lang="ca-ES-valencia" aria-pressed="false" aria-label="Valencià"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fcdd09"/><rect y="2.222" width="30" height="2.222" fill="#da121a"/><rect y="6.667" width="30" height="2.222" fill="#da121a"/><rect y="11.111" width="30" height="2.222" fill="#da121a"/><rect y="15.556" width="30" height="2.222" fill="#da121a"/><rect width="7.5" height="20" fill="#0f47af"/><path d="M2.2 4.6h3.1l.4-1.9-.9.8-.5-1-.5 1-.5-1-.5 1-.9-.8z" fill="#fcdd09"/></svg><span>Valencià</span></button>
+  </div>
+ </div>
+</nav>
+
+<header class="band cob hero" id="inicio">
+ <div class="in">
+  <div class="hgrid">
+   <div>
+    <h1 data-va="La tele<br>on toca.">La tele<br>donde toca.</h1>
+    <p class="slog" data-va="Cuidao amb els forats.">Cuidado con los agujeros.</p>
+    <p class="lead" data-va="Abans de foradar, prova-la a la teua paret. L'app et diu on fer els forats, a quina altura queda des del sofà i per on entra el sol a cada hora.">Antes de taladrar, pruébala en tu pared. La app te dice dónde hacer los agujeros, a qué altura queda desde el sofá y por dónde entra el sol a cada hora.</p>
+    <div class="ctas">
+     <a class="btn w app" href="#" data-va="Provar l'app">Probar la app</a>
+     <a class="btn o" href="#casos" data-va="Veure els casos">Ver los casos</a>
+    </div>
+    <p class="note" data-va="Funciona al navegador, al mòbil o a l'ordinador. Sense instal·lar res.">Funciona en el navegador, en el móvil o en el ordenador. Sin instalar nada.</p>
+   </div>
+   <div class="phone">
+    <div class="screen" id="promo">
+     <svg viewBox="0 0 270 525" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="promoPoster"></svg>
+     <button class="play" data-v="la-tele-donde-toca-promo.mp4" aria-label="Ver el vídeo de presentación" data-va-label="Veure el vídeo de presentació"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></button>
+    </div>
+   </div>
+  </div>
+  <div class="wall"><svg id="scene" role="img" aria-label="Pared del salón con la tele colgada a 90 cm del suelo, el enchufe libre y los cuatro agujeros marcados"></svg></div>
+ </div>
+</header>
+
+<section class="band" id="casos">
+ <div class="in">
+  <div class="head">
+   <div>
+    <h2 data-va="Et sona?">¿Te suena?</h2>
+    <p class="lead" data-va="Cinc maneres de penjar una tele i acabar penedint-se'n. I com s'evita cadascuna.">Cinco formas de colgar una tele y acabar arrepintiéndose. Y cómo se evita cada una.</p>
+   </div>
+   <div class="arrows"><button class="ar" id="prev" aria-label="Anterior">‹</button><button class="ar" id="next" aria-label="Siguiente">›</button></div>
+  </div>
+  <div class="cases" id="cases"></div>
+ </div>
+</section>
+
+<section class="band" id="como" style="background:var(--pale)">
+ <div class="in">
+  <h2 data-va="Alçat, planta, sol i entorn en una sola app.">Alzado, planta, sol y entorno en una sola app.</h2>
+  <p class="lead" data-va="Mesura, prova i penja a la primera. Així de fàcil:">Mide, prueba y cuelga a la primera. Así de fácil:</p>
+  <div class="steps">
+   <div class="step" style="background:var(--bg)"><b>1</b><h3 data-va="Dibuixa la paret">Dibuja tu pared</h3><p data-va="Mesures, endolls, pas de cables i el moble de baix.">Medidas, enchufes, paso de cables y el mueble de abajo.</p></div>
+   <div class="step" style="background:var(--bg)"><b>2</b><h3 data-va="Prova la tele">Prueba la tele</h3><p data-va="Tria model i suport, mou-la i mira-la des del sofà, la taula i la cuina.">Elige modelo y soporte, muévela y mírala desde el sofá, la mesa y la cocina.</p></div>
+   <div class="step" style="background:var(--bg)"><b>3</b><h3 data-va="Forada a la primera">Taladra a la primera</h3><p data-va="L'app et dona les mesures exactes. Quatre forats. Ni un més.">La app te da las medidas exactas. Cuatro agujeros. Ni uno más.</p></div>
+  </div>
+  <div class="feats" id="feats"></div>
+ </div>
+</section>
+
+<section class="band" id="quien">
+ <div class="in">
+  <h2 data-va="Per a qui la penja, per a qui la mira i per a qui la instal·la.">Para quien la cuelga, quien la mira y quien la instala.</h2>
+  <div class="who" id="who"></div>
+ </div>
+</section>
+
+<section class="band" id="preguntas" style="padding-top:0">
+ <div class="in">
+  <h2 data-va="Preguntes freqüents">Preguntas frecuentes</h2>
+  <div class="faq" id="faq"></div>
+ </div>
+</section>
+
+<section class="band cob">
+ <div class="in end">
+  <div>
+   <h2 data-va="La tele, on toca.">La tele, donde toca.</h2>
+   <p class="slog" style="font:600 clamp(22px,2.8vw,30px)/1.15 'Space Grotesk',sans-serif;margin-top:14px" data-va="Cuidao amb els forats.">Cuidado con los agujeros.</p>
+   <p class="lead" data-va="Mesura, prova i penja a la primera.">Mide, prueba y cuelga a la primera.</p>
+   <div class="ctas"><a class="btn w app" href="#" data-va="Provar l'app">Probar la app</a></div>
+   <p class="by">by Héctor</p>
+  </div>
+  <svg viewBox="0 0 440 300" aria-hidden="true" id="brandTv"></svg>
+ </div>
+</section>
+
+<footer>
+ <div class="in">
+  <span><b data-va="La tele on toca">La tele donde toca</b> · by Héctor</span>
+  <span><a class="app" href="#" data-va="Obrir l'app">Abrir la app</a></span>
+ </div>
+</footer>
+
+<dialog id="dlg" aria-label="Vídeo">
+ <div class="dlg"><button class="x" id="close" aria-label="Cerrar">×</button><video id="vid" controls playsinline preload="none"></video><p class="vmsg" id="dmsg"></p></div>
+</dialog>
+
+<script>
+{
+const APP='https://app.lateledondetoca.com/', VDIR='videos/';
+const C={wall:'#f4ecdd',wall2:'#ebe0cc',floor:'#c99f6e',ink:'#17171f',sun:'#ffc23d',red:'#e5484d',green:'#22a55b',tv:'#15151c',cob:'#1240e0',sky:'#bfe3ff',wood:'#d8c7a8',wood2:'#a88f68'};
+let LANG='es';
+const T=(es,va)=>LANG==='va'?va:es;
+const GRAD=id=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".5" stop-color="#ff5a66"/><stop offset="1" stop-color="#7d97ff"/></linearGradient>`;
+
+// ---------- piezas de dibujo
+const wallBg=(w,h,fl,step)=>{let s=`<rect width="${w}" height="${h}" fill="${C.wall}"/>`;for(let x=step/2;x<w;x+=step)s+=`<line x1="${x}" y1="0" x2="${x}" y2="${fl}" stroke="${C.wall2}" stroke-width="2"/>`;s+=`<rect y="${fl-10}" width="${w}" height="10" fill="#e3d4bb"/><rect y="${fl}" width="${w}" height="${h-fl}" fill="${C.floor}"/>`;for(let x=-100;x<w+100;x+=step*2)s+=`<line x1="${x}" y1="${fl}" x2="${x-step}" y2="${h}" stroke="#b88b5a" stroke-width="2"/>`;return s};
+const tv=(x,y,w,h,g,o={})=>`<g${o.rot?` transform="rotate(${o.rot} ${x+w/2} ${y+h/2})"`:''}><rect x="${x}" y="${y+h+3}" width="${w}" height="6" rx="3" fill="#000" opacity=".12"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.02}" fill="${C.tv}"/><rect x="${x+w*.025}" y="${y+w*.025}" width="${w*.95}" height="${h-w*.05}" rx="3" fill="${g?`url(#${g})`:'#262833'}"/>${g?`<path d="M${x+w*.025} ${y+h-w*.025}L${x+w*.4} ${y+h*.45}L${x+w*.6} ${y+h*.7}L${x+w*.8} ${y+h*.5}L${x+w*.975} ${y+h-w*.025}Z" fill="#000" opacity=".16"/><circle cx="${x+w*.3}" cy="${y+h*.4}" r="${h*.12}" fill="#fff" opacity=".35"/>`:''}</g>`;
+const sock=(x,y,k=1)=>`<g transform="translate(${x},${y}) scale(${k})"><rect width="84" height="42" rx="7" fill="#fff" stroke="#bbb" stroke-width="3"/><circle cx="21" cy="21" r="13" fill="#eee" stroke="#ccc" stroke-width="2"/><circle cx="63" cy="21" r="13" fill="#eee" stroke="#ccc" stroke-width="2"/><circle cx="16" cy="21" r="2.6" fill="#555"/><circle cx="26" cy="21" r="2.6" fill="#555"/><circle cx="58" cy="21" r="2.6" fill="#555"/><circle cx="68" cy="21" r="2.6" fill="#555"/></g>`;
+const check=(x,y,r,ok=true)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${ok?C.green:C.red}"/><path d="${ok?`M${x-r*.45} ${y}l${r*.32} ${r*.35}l${r*.6} -${r*.7}`:`M${x} ${y-r*.5}v${r*.55}M${x} ${y+r*.42}v.1`}" stroke="#fff" stroke-width="${r*.28}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const win=(x,y,w,h,sun)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.sky}" stroke="#fff" stroke-width="${w*.07}"/>${sun?`<circle cx="${x+w*.38}" cy="${y+h*.22}" r="${w*.2}" fill="${C.sun}"/>`:''}<line x1="${x+w/2}" y1="${y}" x2="${x+w/2}" y2="${y+h}" stroke="#fff" stroke-width="${w*.05}"/><path d="M${x-w*.15} ${y-6}h${w*.38}q-${w*.1} ${h*.5} 0 ${h+12}h-${w*.38}z" fill="#e9c46a" opacity=".92"/><path d="M${x+w*1.15} ${y-6}h-${w*.38}q${w*.1} ${h*.5} 0 ${h+12}h${w*.38}z" fill="#e9c46a" opacity=".92"/><rect x="${x-w*.2}" y="${y-14}" width="${w*1.4}" height="10" rx="5" fill="#8a6a3a"/>`;
+const cross=(x,y,r,cls='',d=0)=>`<g class="${cls}" style="animation-delay:${d}s"><circle cx="${x}" cy="${y}" r="${r*1.5}" fill="#fff" stroke="${C.cob}" stroke-width="${r*.35}"/><circle cx="${x}" cy="${y}" r="${r*.6}" fill="${C.ink}"/><path d="M${x-r*2} ${y}h${r*4}M${x} ${y-r*2}v${r*4}" stroke="${C.cob}" stroke-width="${r*.45}"/></g>`;
+const head=(x,y,r,shirt,hair,long)=>`<path d="M${x-r*1.7} ${y+r*3.2}q0 -${r*1.9} ${r*1.7} -${r*1.9}q${r*1.7} 0 ${r*1.7} ${r*1.9}z" fill="${shirt}"/>${long?`<path d="M${x-r*1.08} ${y-r*.1}q-${r*.2} ${r*1.6} ${r*.15} ${r*2}h${r*1.86}q${r*.35} -${r*.4} ${r*.15} -${r*2}z" fill="${hair}"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="${hair}"/>`;
+
+// ---------- escena principal (pared en alzado)
+const scene=document.getElementById('scene');
+function drawScene(){
+ const narrow=scene.clientWidth<640;
+ scene.setAttribute('viewBox',narrow?'350 40 850 540':'0 40 1200 540');
+ let s=`<defs>${GRAD('g1')}</defs>`+wallBg(1200,600,540,60);
+ s+=`<polygon points="232,130 232,430 700,540 1010,540" fill="${C.sun}" opacity=".18"/>`+win(60,80,165,350,true);
+ s+=`<rect x="540" y="448" width="370" height="92" rx="8" fill="${C.wood}" stroke="${C.wood2}" stroke-width="4"/><line x1="725" y1="456" x2="725" y2="532" stroke="${C.wood2}" stroke-width="3"/><circle cx="712" cy="494" r="5" fill="${C.wood2}"/><circle cx="738" cy="494" r="5" fill="${C.wood2}"/>`;
+ s+=`<rect x="570" y="414" width="40" height="34" rx="5" fill="#7aa36a"/><path d="M590 414q-22 -40 -6 -62M590 414q8 -48 30 -56M590 414q-34 -18 -42 -40" stroke="#4f7d43" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+ s+=`<rect x="760" y="372" width="34" height="34" rx="4" fill="#fff" stroke="#bbb" stroke-width="3"/><path d="M768 389h18" stroke="#999" stroke-width="3"/>`;
+ s+=sock(935,394)+check(1032,388,15);
+ s+=tv(515,118,380,218,'g1');
+ // cotas
+ s+=`<g stroke="${C.cob}" stroke-width="2.5" fill="none"><path d="M515 336H478M480 336V540M470 336h20M470 540h20" /><path d="M515 104V84M895 104V84M515 92H895"/></g><g fill="${C.cob}" font-size="30"><text x="466" y="448" text-anchor="end">90 cm</text><text x="705" y="76" text-anchor="middle">75″ · 166 cm</text></g>`;
+ // lupa con los 4 agujeros
+ s+=`<path d="M780 226L990 214" stroke="${C.cob}" stroke-width="2.5" stroke-dasharray="7 6"/><circle cx="780" cy="226" r="7" fill="${C.cob}"/>`;
+ s+=`<circle cx="1080" cy="208" r="96" fill="#fff" stroke="${C.cob}" stroke-width="4"/><g fill="#4a4f5c"><rect x="1015" y="176" width="130" height="12" rx="3"/><rect x="1015" y="228" width="130" height="12" rx="3"/><rect x="1032" y="166" width="10" height="84" rx="3"/><rect x="1118" y="166" width="10" height="84" rx="3"/></g>`;
+ [[1037,182],[1123,182],[1037,234],[1123,234]].forEach(([x,y],i)=>s+=cross(x,y,8,'hole',0.5+i*0.25));
+ s+=`<g fill="${C.ink}" font-size="28" text-anchor="middle"><text x="1080" y="340">${T('4 agujeros.','4 forats.')}</text><text x="1080" y="374">${T('Ni uno más.','Ni un més.')}</text></g>`;
+ scene.innerHTML=s;
+}
+new ResizeObserver(drawScene).observe(scene);
+
+// ---------- póster del vídeo promo (pantalla del móvil)
+function drawPromo(){
+ let s=`<defs>${GRAD('g2')}</defs>`+wallBg(270,525,440,34);
+ s+=`<rect width="270" height="150" fill="${C.cob}"/><rect x="18" y="38" width="170" height="30" rx="6" fill="#fff"/><text x="28" y="59" font-size="16" font-weight="800" fill="${C.cob}" font-family="Space Grotesk,sans-serif">${T('La tele donde toca','La tele on toca')}</text><text x="20" y="98" font-size="15" fill="#fff" font-style="italic">${T('Cuidado con los agujeros','Cuidao amb els forats')}</text><text x="20" y="126" font-size="13" fill="#fff" opacity=".85">${T('La app en 55 segundos','L\'app en 55 segons')}</text>`;
+ s+=tv(45,190,180,104,'g2')+`<rect x="60" y="370" width="150" height="58" rx="6" fill="${C.wood}" stroke="${C.wood2}" stroke-width="3"/>`;
+ document.getElementById('promoPoster').innerHTML=s;
+}
+
+// ---------- casos de uso (los 5 vídeos)
+const CASES=[
+ {v:'la-tele-donde-toca-caso-de-uso.mp4',d:56,t:['Los agujeros','Els forats'],s:['A ojo, como siempre','A ull, com sempre'],p:['Un agujero aquí, otro allá y uno más por si acaso. Resultado: torcida, alta y la pared hecha un colador.','Un forat ací, un altre allà i un més per si de cas. Resultat: torta, alta i la paret feta un colador.'],
+  draw:g=>tv(55,120,160,92,g,{rot:-6})+[[40,100],[232,96],[60,240],[220,232],[120,262],[248,170],[30,190]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#3b3128"/>`).join('')+sock(150,262,.8)+check(225,258,11,false)},
+ {v:'la-tele-donde-toca-la-discusion.mp4',d:43,t:['La discusión','La discussió'],s:['Más arriba. Más abajo.','Més amunt. Més avall.'],p:['Él la quiere alta, como en el cine. Ella, bajita. La app les enseña el ángulo desde el sofá y la mesa, y se acaba la discusión.','Ell la vol alta, com al cine. Ella, baixeta. L\'app els mostra l\'angle des del sofà i la taula, i s\'acaba la discussió.'],
+  draw:g=>tv(55,130,160,92,g)+`<path d="M30 200v-60m0 0l-14 16m14-16l14 16" stroke="${C.red}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M240 140v60m0 0l-14 -16m14 16l14 -16" stroke="${C.green}" stroke-width="7" fill="none" stroke-linecap="round"/>`+head(95,330,26,'#ff7a45','#3a2a20')+head(175,330,26,'#1fb5a8','#6b3f22',true)},
+ {v:'la-tele-donde-toca-el-reflejo.mp4',d:48,t:['El reflejo de las cinco','El reflex de les cinc'],s:['Cortinas, gafas de sol… y ni así','Cortines, ulleres de sol… i ni així'],p:['Pones tu ubicación y hacia dónde mira el balcón, y ves por dónde entra el sol cada día y a cada hora.','Poses la teua ubicació i cap on mira el balcó, i veus per on entra el sol cada dia i a cada hora.'],
+  draw:g=>`<polygon points="70,130 70,250 215,300 270,300 270,250" fill="${C.sun}" opacity=".25"/>`+win(14,110,56,140,true)+tv(100,130,150,86,g)+`<polygon points="108,150 160,138 196,138 108,200" fill="#fff" opacity=".8"/><polygon points="190,210 236,138 242,138 242,170 214,210" fill="#fff" opacity=".55"/>`},
+ {v:'la-tele-donde-toca-65-o-75.mp4',d:46,t:['¿65 o 75?','65 o 75?'],s:['En la tienda todas parecen pequeñas','A la botiga totes semblen menudes'],p:['Pruebas las dos en tu pared, a tu distancia del sofá, y la app te dice cuánto te llena la vista cada una.','Proves les dues a la teua paret, a la teua distància del sofà, i l\'app et diu quant t\'ompli la vista cadascuna.'],
+  draw:g=>tv(40,140,190,109,g)+`<rect x="54" y="155" width="162" height="94" rx="4" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 6"/><g font-family="Space Grotesk,sans-serif" font-weight="700" font-size="22" fill="${C.cob}" text-anchor="middle"><text x="135" y="128">75″</text></g><text x="135" y="208" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="20" fill="#fff" text-anchor="middle">65″</text>`},
+ {v:'la-tele-donde-toca-el-instalador.mp4',d:50,t:['El instalador','L\'instal·lador'],s:['«Pues más o menos aquí…»','«Doncs més o menys ací…»'],p:['Exportas el plano y se lo mandas. Llega con todas las medidas, taladra cuatro agujeros y en diez minutos, listo.','Exportes el plànol i l\'hi envies. Arriba amb totes les mesures, forada quatre forats i en deu minuts, llest.'],
+  draw:()=>`<rect x="75" y="110" width="120" height="210" rx="16" fill="${C.ink}"/><rect x="83" y="122" width="104" height="186" rx="9" fill="#fff"/><rect x="83" y="122" width="104" height="34" fill="${C.cob}"/>`+`<rect x="98" y="178" width="74" height="42" rx="3" fill="none" stroke="${C.ink}" stroke-width="2.5"/>`+[[106,186],[164,186],[106,212],[164,212]].map(([x,y])=>cross(x,y,3)).join('')+`<rect x="95" y="236" width="80" height="9" rx="4" fill="#dfe4f2"/><rect x="95" y="252" width="56" height="9" rx="4" fill="#dfe4f2"/><rect x="150" y="262" width="96" height="36" rx="12" fill="${C.green}"/><text x="198" y="286" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">plano.pdf ✓</text>`}
+];
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg>';
+function drawCases(){
+ document.getElementById('cases').innerHTML=CASES.map((c,i)=>`<article class="case"><button class="thumb" data-v="${c.v}" aria-label="${T('Ver el vídeo','Veure el vídeo')}: ${T(...c.t)}"><svg class="sc" viewBox="0 0 270 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>${GRAD('gc'+i)}</defs>${wallBg(270,480,330,30)}<g transform="translate(0,40)">${c.draw('gc'+i)}</g></svg><span class="cap">${T(...c.t)}<small>${T(...c.s)}</small></span><span class="play" aria-hidden="true">${PLAY}</span></button><p>${T(...c.p)}</p><span class="dur">${T('Vídeo','Vídeo')} · ${c.d} s</span></article>`).join('');
+}
+const cs=document.getElementById('cases');
+const stepBy=dir=>{const w=cs.querySelector('.case')?.offsetWidth||270;cs.scrollBy({left:dir*(w+18),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>stepBy(-1));
+document.getElementById('next').addEventListener('click',()=>stepBy(1));
+cs.addEventListener('keydown',e=>{if(e.key==='ArrowRight')stepBy(1);if(e.key==='ArrowLeft')stepBy(-1)});
+
+// ---------- funciones
+const I=p=>`<svg viewBox="0 0 76 76" aria-hidden="true"><g fill="none" stroke="${C.cob}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${p}</g></svg>`;
+const FEATS=[
+ [I('<rect x="14" y="16" width="48" height="30" rx="3"/><path d="M14 58h48M22 46v12M54 46v12"/><circle cx="30" cy="31" r="2" fill="#1240e0"/><circle cx="46" cy="31" r="2" fill="#1240e0"/>'),['Alzado al milímetro','Alçat al mil·límetre'],['Dónde taladrar, sin chocar con enchufes ni con el paso de cables. Con avisos en verde, naranja y rojo.','On foradar, sense topar amb endolls ni amb el pas de cables. Amb avisos en verd, taronja i roig.']],
+ [I('<rect x="10" y="18" width="40" height="24" rx="2"/><rect x="24" y="30" width="44" height="28" rx="2" stroke-dasharray="5 4"/>'),['Teles y soportes reales','Teles i suports reals'],['Varios modelos con sus medidas, y el contorno de otra tele en discontinuo para comparar.','Diversos models amb les seues mesures, i el contorn d\'una altra tele en discontinu per a comparar.']],
+ [I('<path d="M12 14h52"/><rect x="18" y="44" width="40" height="18" rx="4"/><path d="M38 16L24 44M38 16L52 44" stroke-dasharray="3 4"/>'),['Planta del salón','Planta del saló'],['Distancia y ángulo desde el sofá, la mesa y la cocina.','Distància i angle des del sofà, la taula i la cuina.']],
+ [I('<circle cx="22" cy="24" r="8"/><path d="M22 8v4M22 36v4M6 24h4M34 24h4"/><path d="M30 34L60 62M38 28L64 52" stroke-dasharray="4 4"/>'),['El sol, hora a hora','El sol, hora a hora'],['Por dónde entra cada día y a cada hora, con la orientación real de tu casa.','Per on entra cada dia i a cada hora, amb l\'orientació real de ta casa.']],
+ [I('<rect x="10" y="30" width="16" height="32"/><rect x="30" y="18" width="18" height="44"/><rect x="52" y="38" width="14" height="24"/><path d="M8 62h60"/>'),['Edificios de enfrente','Edificis de davant'],['Dibuja los edificios que tapan el sol y mira cuándo entra de verdad.','Dibuixa els edificis que tapen el sol i mira quan entra de veritat.']],
+ [I('<rect x="22" y="10" width="32" height="56" rx="6"/><path d="M38 24v22M30 38l8 8 8-8"/>'),['Exporta el plano','Exporta el plànol'],['Guárdalo o mándaselo a quien vaya a colgarla. Por ejemplo, al instalador.','Guarda\'l o envia\'l a qui la vaja a penjar. Per exemple, a l\'instal·lador.']]
+];
+const drawFeats=()=>document.getElementById('feats').innerHTML=FEATS.map(([ic,t,p])=>`<div class="feat">${ic}<div><h3>${T(...t)}</h3><p>${T(...p)}</p></div></div>`).join('');
+
+// ---------- para quién
+const WHO=[
+ [head(48,40,18,'#ff7a45','#3a2a20'),['Si la cuelgas tú','Si la penges tu'],['Para hacerlo una vez y bien: medidas exactas, sin sustos con los enchufes.','Per a fer-ho una vegada i bé: mesures exactes, sense ensurts amb els endolls.'],['Cuatro agujeros. Ni uno más.','Quatre forats. Ni un més.']],
+ [head(32,40,16,'#ff7a45','#3a2a20')+head(64,40,16,'#1fb5a8','#6b3f22',true),['Si lo decidís en pareja','Si ho decidiu en parella'],['Cada uno ve cómo queda desde su sitio. Menos marcas en la pared y más paz en casa.','Cadascú veu com queda des del seu lloc. Menys marques a la paret i més pau a casa.'],['Un plano, cuatro agujeros… y paz en casa.','Un plànol, quatre forats… i pau a casa.']],
+ [head(48,40,18,'#3a6df0','#3a2a20')+`<path d="M28 30q20 -26 40 0z" fill="#ffc23d"/><rect x="26" y="28" width="46" height="6" rx="3" fill="#e0a800"/>`,['Si eres instalador','Si eres instal·lador'],['El cliente te manda el plano con todas las medidas. Llegas, taladras y listo.','El client t\'envia el plànol amb totes les mesures. Arribes, foradas i llest.'],['En diez minutos, listo.','En deu minuts, llest.']]
+];
+const drawWho=()=>document.getElementById('who').innerHTML=WHO.map(([ic,t,p,q],i)=>`<div><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="48" fill="var(--pale)"/><clipPath id="cw${i}"><circle cx="48" cy="48" r="48"/></clipPath><g clip-path="url(#cw${i})">${ic}</g></svg><h3>${T(...t)}</h3><p>${T(...p)}</p><q>${T(...q)}</q></div>`).join('');
+
+// ---------- preguntas
+const FAQ=[
+ [['¿Hay que instalar algo?','Cal instal·lar alguna cosa?'],['No. Se abre en el navegador, en el móvil o en el ordenador.','No. S\'obri al navegador, al mòbil o a l\'ordinador.']],
+ [['¿Dónde se guarda lo que hago?','On es guarda el que faig?'],['En tu propio navegador. Si quieres llevártelo a otro sitio, exportas la configuración y la importas allí.','Al teu propi navegador. Si vols portar-te-la a un altre lloc, exportes la configuració i la importes allà.']],
+ [['¿Sirve para cualquier tele?','Servix per a qualsevol tele?'],['Trae varios modelos y soportes con sus medidas reales, y puedes ajustarlas a las tuyas.','Porta diversos models i suports amb les seues mesures reals, i pots ajustar-les a les teues.']],
+ [['¿Me avisa si voy a taladrar donde no toca?','M\'avisa si vaig a foradar on no toca?'],['Sí. Marca en rojo si un agujero choca con un enchufe o con el paso de cables, y en naranja lo que conviene revisar.','Sí. Marca en roig si un forat topa amb un endoll o amb el pas de cables, i en taronja el que convé revisar.']],
+ [['¿Puedo mandarle el plano al instalador?','Puc enviar-li el plànol a l\'instal·lador?'],['Sí. Exportas el plano y se lo mandas por donde quieras: tendrá dónde taladrar, al milímetro.','Sí. Exportes el plànol i l\'hi envies per on vulgues: tindrà on foradar, al mil·límetre.']],
+ [['¿Está en valenciano?','Està en valencià?'],['Sí. La web y la app están en castellano y en valenciano. Cambia el idioma con las banderas de arriba.','Sí. La web i l\'app estan en castellà i en valencià. Canvia la llengua amb les banderes de dalt.']]
+];
+const drawFaq=()=>document.getElementById('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${T(...q)}</summary><p>${T(...a)}</p></details>`).join('');
+
+// ---------- tele de marca del cierre
+document.getElementById('brandTv').innerHTML=`<defs>${GRAD('g3')}</defs><rect x="20" y="20" width="400" height="230" rx="10" fill="${C.tv}"/><rect x="32" y="32" width="376" height="206" rx="4" fill="url(#g3)"/><circle cx="130" cy="120" r="30" fill="#fff" opacity=".35"/><path d="M32 238L180 130L250 190L330 140L408 238Z" fill="#000" opacity=".16"/><rect x="60" y="268" width="320" height="14" rx="7" fill="#000" opacity=".2"/>`;
+
+// ---------- vídeos
+const dlg=document.getElementById('dlg'),vid=document.getElementById('vid'),dmsg=document.getElementById('dmsg');
+function openVideo(file){
+ dmsg.style.display='none';vid.src=VDIR+file;
+ try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
+ vid.play().catch(()=>{});
+}
+vid.addEventListener('error',()=>{dmsg.textContent=T('Este vídeo se verá cuando la web esté publicada con la carpeta de vídeos.','Este vídeo es veurà quan la web estiga publicada amb la carpeta de vídeos.');dmsg.style.display='block'});
+const shut=()=>{vid.pause();vid.removeAttribute('src');vid.load();dlg.close?dlg.close():dlg.removeAttribute('open')};
+document.getElementById('close').addEventListener('click',shut);
+dlg.addEventListener('click',e=>{if(e.target===dlg)shut()});
+dlg.addEventListener('cancel',()=>{vid.pause()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)openVideo(b.dataset.v)});
+
+// ---------- idioma
+const tx=[...document.querySelectorAll('[data-va]')];tx.forEach(el=>el.dataset.es=el.innerHTML);
+const lb=[...document.querySelectorAll('[data-va-label]')];lb.forEach(el=>el.dataset.esl=el.getAttribute('aria-label'));
+function setLang(l){
+ LANG=l==='va'?'va':'es';
+ document.documentElement.lang=LANG==='va'?'ca-ES-valencia':'es';
+ document.title=T('La tele donde toca','La tele on toca');
+ tx.forEach(el=>el.innerHTML=LANG==='va'?el.dataset.va:el.dataset.es);
+ lb.forEach(el=>el.setAttribute('aria-label',LANG==='va'?el.dataset.vaLabel:el.dataset.esl));
+ document.querySelectorAll('.lb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+ document.querySelectorAll('a.app').forEach(a=>{a.href=APP});
+ drawScene();drawPromo();drawCases();drawFeats();drawWho();drawFaq();
+ try{localStorage.setItem('ltdt-lang',LANG)}catch(e){}
+}
+document.querySelectorAll('.lb').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+let saved=null;try{saved=localStorage.getItem('ltdt-lang')}catch(e){}
+setLang(saved||(/^ca\b|^ca-/i.test(navigator.language||'')?'va':'es'));
+}
+</script>
+</body>
+</html>
