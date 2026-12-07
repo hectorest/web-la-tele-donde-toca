@@ -218,15 +218,7 @@ const CAT=[
 const KEY='planoTV1';
 const DEF={wall:{w:320,h:260},tv:{x:160,b:90,show:true,active:0},
 models:[
-{name:'LG Mini RGB 75MRGB87',w:167.7,h:96.6,vw:30,vh:20,vb:13,kg:32.5,ghost:false},
-{name:'LG QNED86 75QNED86B6B',w:167.7,h:96.5,vw:60,vh:40,vb:17,kg:33.3,ghost:true},
-{name:'LG QNED86 65QNED86B6B',w:145.6,h:84,vw:60,vh:40,vb:17,kg:25,ghost:false},
-{name:'LG 43UN71006LB (actual)',w:97.5,h:57.4,vw:20,vh:20,vb:18,kg:8.3,ghost:false},
-{name:'LG QNED81 75QNED81B6A (VESA?)',w:167.7,h:96.5,vw:60,vh:40,vb:17,kg:33.3,ghost:false},
-{name:'LG QNED7E 75QNED7EB3A',w:166.9,h:96.3,vw:30,vh:30,vb:23,kg:22.1,ghost:false},
-{name:'LG NanoCell 75NU800B6LA (≈NU850)',w:166.9,h:96.3,vw:30,vh:30,vb:23,kg:22.1,ghost:false},
-{name:'TCL C7L 75C7L',w:166.6,h:96,vw:30,vh:30,vb:23,kg:24.6,ghost:false},
-{name:'TCL C8L 75C8L',w:166.6,h:94.9,vw:40,vh:40,vb:17,kg:28.4,ghost:false}],ver:4,
+{name:'LG 65QNED86B6B',w:145.6,h:84,vw:30,vh:30,vb:27,kg:21.5,ghost:false,src:'icecat',iid:145751358,vbEst:true}],ver:5,
 plate:{x:160,b:100.5},
 mounts:[
 {name:'TooQ LP4390F-B',pw:89,ph:21.5,rail:4,ew:2.5,cw:7,arm:43.1,above:12.7,mg:1,vhMin:7.5,vhMax:40.5,vwMin:20,vwMax:85.5,depth:2.9,kg:70,est:false},
@@ -256,7 +248,7 @@ if(!S.furn)S.furn={show:true,x:S.tv.x,w:240,h:56};
 if(!S.floor||typeof S.floor!=='object')S.floor=JSON.parse(JSON.stringify(DEF.floor));for(const k in DEF.floor)if(S.floor[k]===undefined)S.floor[k]=DEF.floor[k];
 if(!(S.mi>=0&&S.mi<S.mounts.length))S.mi=0;S.k=S.mounts[S.mi];
 if(S.ui.lang!=='es'&&S.ui.lang!=='va')S.ui.lang=/^ca\b|^ca-/i.test(navigator.language||'')?'va':'es';LANG=S.ui.lang;
-if(!S.ver||S.ver<2){if(!S.models.some(m=>/65QNED86/.test(m.name))){const at=Math.min(2,S.models.length);S.models.splice(at,0,JSON.parse(JSON.stringify(DEF.models[2])));if(S.tv.active>=at)S.tv.active++}S.ver=2}if(S.ver<4){DEF.models.slice(4).forEach(d=>{const k=d.name.split(' (')[0];if(!S.models.some(m=>m.name.split(' (')[0]===k))S.models.push(JSON.parse(JSON.stringify(d)))});S.ver=4}
+if(!S.ver||S.ver<5){const OLD=["LG Mini RGB 75MRGB87", "LG QNED86 75QNED86B6B", "LG QNED86 65QNED86B6B", "LG 43UN71006LB", "LG QNED81 75QNED81B6A", "LG QNED7E 75QNED7EB3A", "LG NanoCell 75NU800B6LA", "TCL C7L 75C7L", "TCL C8L 75C8L"];S.models=S.models.filter(m=>!OLD.includes(String(m.name).split(' (')[0]));if(!S.models.length)S.models=JSON.parse(JSON.stringify(DEF.models));S.tv.active=0;S.ver=5}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(Object.assign({},S,{site:Object.assign({},S.site,{img:null})})))}catch(e){}try{if(S.site.img!==G.savedImg){localStorage.setItem(KEY+'i',S.site.img||'');G.savedImg=S.site.img}}catch(e){}}
 function getP(p){const a=p.split('.');let o=S;if(a[0]==='m'){o=S.models[S.tv.active];a.shift()}for(const k of a)o=o[k];return o}
 function setP(p,v){const a=p.split('.');let o=S;if(a[0]==='m'){o=S.models[S.tv.active];a.shift()}const l=a.pop();for(const k of a)o=o[k];o[l]=v}
