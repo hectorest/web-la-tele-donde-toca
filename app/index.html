@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La tele donde toca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: herramienta de obra, precisa y tranquila
+   IDEA un plano de alzado de la pared, como el que dibuja un instalador, con cotas
+   PICTURE la pared a escala con enchufes, paso de cables, placa del soporte, brazos y la tele arrastrables
+   COLOUR blanco papel, tinta negra, cobalto para el soporte, carmín para choques
+   TYPE Space Grotesk para cifras y títulos + Inter para texto
+   LAYOUT portátil: plano grande a la izquierda, cifras y controles a la derecha; móvil: plano, cifras, controles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0b10,#e8ecff);--muted:light-dark(#5a6072,#9aa3c0);--line:light-dark(#d6dbee,#283052);--cob:light-dark(#1240e0,#7d97ff);--pale:light-dark(#eef2ff,#121a36);--wall:light-dark(#fbfbfd,#0f1426);--grid:light-dark(#eef0f7,#161d38);--grid2:light-dark(#d9deee,#232b4d);--tv:light-dark(#151826,#000000);--steel:light-dark(#3b4252,#8b94ad);--obsf:light-dark(#ffffff,#1b2240);--furn:light-dark(#ece4d6,#2a2419);--ok:light-dark(#0a7a4a,#3ecf8e);--warn:light-dark(#a35f00,#ffb347);--bad:light-dark(#c1121f,#ff5a66)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--cob);color:#fff;padding:18px max(4vw,16px) 16px}
+h1{font:600 clamp(28px,4vw,40px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0}
+header .brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}header .bn{background:#fff;color:var(--cob);font-weight:700;font-size:15px;padding:4px 10px;border-radius:8px;letter-spacing:-.01em}header .bs{font-size:14px;font-style:italic;opacity:.9}header p{margin:6px 0 0;opacity:.92;font-size:15px}
+header .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 16px;margin-bottom:10px}header .top .brand{margin-bottom:0}
+.lang{display:flex;gap:6px;flex-shrink:0}.lb{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 10px;border-radius:8px;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.lb:hover{background:rgba(255,255,255,.14)}.lb[aria-pressed=true]{background:#fff;color:#1240e0;border-color:#fff}.lb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.flag{width:27px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.25);flex-shrink:0}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:18px max(4vw,16px) 40px;max-width:1500px;margin:0 auto}
+@media(min-width:980px){.wrap{grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);align-items:start}.left{position:sticky;top:12px}}
+.fig{position:relative;height:clamp(420px,72vh,780px);border:1px solid var(--line);border-radius:12px;background:var(--wall);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+section{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+h2{font:600 18px/1.2 'Space Grotesk',sans-serif;margin:0 0 12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
+.fv{background:var(--pale);border-radius:10px;padding:10px 12px}
+.fv span{display:block;font-size:13px;color:var(--muted)}
+.fv b{font:600 clamp(20px,2.4vw,28px)/1.15 'Space Grotesk',sans-serif;white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+.fv.key{background:var(--cob);color:#fff}.fv.key span{color:#dfe6ff}
+ul.chk{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+ul.chk li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px}
+.mk{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px Inter,sans-serif;margin-top:1px}
+.mk.ok{background:var(--ok)}.mk.warn{background:var(--warn)}.mk.bad{background:var(--bad)}
+.note{background:color-mix(in srgb,var(--warn) 14%,var(--bg));border-radius:8px;padding:8px 12px;font-size:14px;margin-top:10px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;align-items:end}
+.f span:first-child{display:block;font-size:13px;color:var(--muted);margin-bottom:3px}
+.f i{font-style:normal;color:var(--warn);font-weight:600}
+.in{display:flex;align-items:center;gap:6px}
+.in b{font-weight:500;color:var(--muted);font-size:14px}
+input,select{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;height:44px;padding:0 10px;width:100%}
+input:disabled{opacity:.75;background:var(--pale)}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--cob);outline-offset:1px}
+input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(--cob);padding:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{height:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--cob);background:transparent;color:var(--cob);font:600 15px Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--pale)}.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--cob);color:#fff}
+.x{width:44px;padding:0;border-color:var(--line);color:var(--muted)}
+.mods{display:grid;gap:6px;margin-bottom:12px}
+.mod{display:grid;grid-template-columns:28px minmax(0,1fr) auto 44px;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;border:1px solid var(--line)}
+.mod.on{border-color:var(--cob);background:var(--pale)}
+.mod label.g{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.mod .nm{font-weight:600;font-size:15px}
+.mod .sp{font-size:13px;color:var(--muted)}
+.ob{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 44px;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.ob .fields{grid-column:1/-1}
+.sw{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:12px}
+details summary{cursor:pointer;color:var(--cob);font-weight:600;margin-top:12px;min-height:32px}
+.small{font-size:13px;color:var(--muted);margin:10px 0 0}
+.pick{background:var(--pale);border-radius:10px;padding:12px;margin:12px 0 4px}.pkh{font:600 15px/1.3 'Space Grotesk',sans-serif;margin:14px 0 8px}.pick .pkh{margin-top:0}
+.pkf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.7fr);gap:10px;align-items:end}.pkf .pkm{grid-column:1/-1}.pkf em{font-style:normal;font-weight:400}
+.pkres{display:grid;gap:2px;margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:14px}.pkres b{font-weight:600;font-size:15px}.pkres span{font-variant-numeric:tabular-nums}.pkres .pkw{color:var(--warn);font-weight:600}
+.pkd summary{margin-top:10px}.pick .small a{color:var(--cob)}
+svg text{font-family:Inter,sans-serif}
+.wallr{fill:var(--wall);stroke:var(--ink);stroke-width:1.5}
+.gr{stroke:var(--grid);stroke-width:1}.gr2{stroke:var(--grid2);stroke-width:1}
+.floor{stroke:var(--ink);stroke-width:3}
+.floorT{stroke:var(--warn);stroke-width:2.5;stroke-dasharray:7 5;fill:none}
+.flcard{border:2px solid var(--line);border-radius:12px;padding:12px 14px}
+.flcard.unk{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--bg))}
+.flcard h2{margin-top:0}
+.flout{margin-top:12px;font-size:15px}
+.flout b{font-weight:700}
+.sens{margin-top:12px;border-radius:10px;background:var(--pale);padding:10px 12px}
+.sens p{margin:0 0 6px;font-size:15px}
+.sens .small{margin:0}
+.steel{fill:var(--steel)}.slot{fill:var(--wall)}
+.tv{fill:var(--tv);fill-opacity:.8;stroke:var(--ink);stroke-width:1.5}
+.tvo{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 4}
+.ghost{fill:none;stroke:var(--cob);stroke-width:1.5;stroke-dasharray:7 5}
+.arm{fill:var(--cob);fill-opacity:.92}.arm.bad{fill:var(--bad)}
+.hole{fill:var(--bg);stroke:var(--cob);stroke-width:2}
+.obs{fill:var(--obsf);stroke:var(--ink);stroke-width:1.2}
+.obs.bad{stroke:var(--bad);stroke-width:2.5}
+.furn{fill:var(--furn);stroke:var(--ink);stroke-width:1.2}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tab{height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--cob);background:transparent;color:var(--cob);font:600 15px Inter,sans-serif;cursor:pointer}
+[hidden]{display:none!important}
+.locks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 10px;font-size:15px;font-weight:600}
+.locks label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--cob);color:#fff}
+.room{fill:var(--wall);stroke:var(--line);stroke-width:1.2;stroke-dasharray:6 5}
+.room.on{fill:var(--pale)}
+.room.sep{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:none}
+.outer{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.pfurn{fill:var(--furn);stroke:var(--ink);stroke-width:1.5}
+.win{stroke:#3d8fd6;stroke-width:7;stroke-linecap:round}
+.sl{stroke-width:1.6;stroke-opacity:.85}
+.sl.ok{stroke:var(--ok)}.sl.warn{stroke:var(--warn)}.sl.bad{stroke:var(--bad)}
+.seat{stroke:var(--bg);stroke-width:2}
+.seat.ok{fill:var(--ok)}.seat.warn{fill:var(--warn)}.seat.bad{fill:var(--bad)}
+.seatn{font-size:13px;paint-order:normal;stroke:none;font-weight:700;fill:#fff}
+.sunp{fill:#ffc23d;fill-opacity:.55;stroke:#d99a00;stroke-width:1}
+.sunp.soft{fill-opacity:.22}
+.sunc{fill:#ffc23d;stroke:#d99a00;stroke-width:2}
+.sunl{stroke:#d99a00;stroke-width:2;stroke-dasharray:5 4}
+.nar{stroke:var(--ink);stroke-width:2.5}
+input[type=range]{height:44px;padding:0;border:0;accent-color:var(--cob)}
+.seg{stroke-width:6;stroke-linecap:round}
+.segh{stroke:var(--bg);stroke-width:2;fill:var(--ink)}
+.flat{fill:var(--pale);stroke:var(--ink);stroke-width:2}
+.ray{stroke:#e0a000;stroke-width:1.6}.ray.bad{stroke:var(--bad)}
+.grid5{stroke:var(--grid2);stroke-width:1}
+.zb{display:flex;gap:6px;flex-wrap:wrap}.zb .btn{min-width:44px;padding:0 12px}
+.btn.on{background:var(--cob);color:#fff}
+.obsin{fill:none;stroke:var(--ink);stroke-width:1.2}
+.lbl{font-size:12px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--wall);stroke-width:4px}
+.lbl.c{fill:var(--cob)}
+.tvl{font-size:13px;font-weight:600;fill:#fff}
+.dim{stroke:var(--muted);stroke-width:1}
+.hit{fill:transparent}
+[data-drag]{cursor:grab}
+@media(prefers-reduced-motion:no-preference){.fv b{transition:color .2s}}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><div class="brand"><span class="bn" data-va="La tele on toca">La tele donde toca</span><span class="bs" data-va="Cuidao amb els forats">Cuidado con los agujeros</span></div><div class="lang" role="group" aria-label="Idioma / Llengua"><button class="lb" data-lang="es" lang="es" aria-pressed="true"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>Castellano</button><button class="lb" data-lang="va" lang="ca-ES-valencia" aria-pressed="false"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fcdd09"/><rect y="2.222" width="30" height="2.222" fill="#da121a"/><rect y="6.667" width="30" height="2.222" fill="#da121a"/><rect y="11.111" width="30" height="2.222" fill="#da121a"/><rect y="15.556" width="30" height="2.222" fill="#da121a"/><rect width="7.5" height="20" fill="#0f47af"/><path d="M2.2 4.6h3.1l.4-1.9-.9.8-.5-1-.5 1-.5-1-.5 1-.9-.8z" fill="#fcdd09"/></svg>Valencià</button></div></div>
+<h1 data-va="Plànol de la paret">Plano de la pared</h1>
+<p data-va="Arrossega la tele, la placa del suport i els endolls. Totes les mesures es recalculen al moment.">Arrastra la tele, la placa del soporte y los enchufes. Todas las medidas se recalculan al momento.</p>
+</header>
+<div class="wrap">
+<div class="left">
+<div class="tabs" role="tablist"><button class="tab" role="tab" id="tabWall" data-view="wall" data-va="Alçat de la paret">Alzado de la pared</button><button class="tab" role="tab" id="tabPlan" data-view="plan" data-va="Planta del saló">Planta del salón</button><button class="tab" role="tab" id="tabSite" data-view="site" data-va="Entorn">Entorno</button></div>
+<div class="locks" id="pOpts" hidden><label><input type="checkbox" id="northUp"> <span data-va="Nord amunt">Norte arriba</span></label><div class="zb" id="zoomBar" hidden><button class="btn" id="zIn" aria-label="Acercar" data-va-al="Apropar">+</button><button class="btn" id="zOut" aria-label="Alejar" data-va-al="Allunyar">−</button><button class="btn" id="zFit" data-va="Encaixar">Encajar</button></div></div>
+<div class="locks" id="locks"><label><input type="checkbox" id="lockX"> <span data-va="Bloquejar el moviment horitzontal">Bloquear movimiento horizontal</span></label><label><input type="checkbox" id="lockY"> <span data-va="Bloquejar el moviment vertical">Bloquear movimiento vertical</span></label></div>
+<div class="fig"><svg id="plan" aria-label="Plano de la pared con la tele y el soporte" data-va-al="Plànol de la paret amb la tele i el suport"></svg></div>
+<div class="legend" id="legW"><span><i style="background:var(--tv)"></i><span data-va="Tele">Tele</span></span><span><i style="background:var(--steel)"></i><span data-va="Placa del suport">Placa del soporte</span></span><span><i style="background:var(--cob)"></i><span data-va="Braços i forats VESA">Brazos y agujeros VESA</span></span><span><i style="border:2px solid var(--bad)"></i><span data-va="Xoc">Choque</span></span><span><i style="border:2px dashed var(--cob)"></i><span data-va="Contorn d'un altre model">Contorno de otro modelo</span></span><span><i style="background:var(--furn);border:1px solid var(--ink)"></i><span data-va="Moble">Mueble</span></span></div>
+</div>
+<div id="panel">
+<section id="sTime" hidden></section>
+<section id="sFloor" class="flcard"></section>
+<section><h2 id="resT">Medidas para taladrar</h2><div id="res"></div></section>
+<section id="sPlan" hidden></section>
+<section id="sSite" hidden></section>
+<section id="sTv"></section>
+<section id="sMount"></section>
+<section id="sObs"></section>
+<section id="sView"></section>
+<div class="row"><button class="btn pri" data-act="copy" id="bCopy" data-va="Copiar el resum">Copiar resumen</button><button class="btn" data-act="reset" id="bReset" data-va="Restablir">Restablecer</button></div>
+<section style="margin-top:14px"><h2 data-va="Exportar i importar">Exportar e importar</h2><p class="small" style="margin-top:0" data-va="Guarda tota la configuració (teles, suports, paret, planta, llum i edificis) per a portar-la a un altre dispositiu o tindre&#39;n una còpia.">Guarda toda la configuración (teles, soportes, pared, planta, luz y edificios) para llevarla a otro dispositivo o tener una copia.</p>
+<label class="sw" style="margin-bottom:8px"><input type="checkbox" id="expImg"> <span data-va="Incloure el mapa de fons (ocupa molt més)">Incluir el mapa de fondo (ocupa mucho más)</span></label>
+<div class="row" style="margin-top:0"><button class="btn pri" data-act="exp" id="bExp" data-va="Copiar la configuració">Copiar configuración</button><button class="btn" data-act="expShow" id="bExpShow" data-va="Mostrar el text">Mostrar texto</button></div>
+<textarea id="cfgTxt" rows="5" style="width:100%;margin-top:10px;font:13px ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--bg);color:var(--ink)" placeholder="Pega aquí una configuración copiada y pulsa Importar" data-va-ph="Apega ací una configuració copiada i prem Importar"></textarea>
+<div class="row"><button class="btn" data-act="imp" id="bImp" data-va="Importar el text apegat">Importar texto pegado</button><label class="btn" style="display:inline-flex;align-items:center" for="cfgFile" data-va="Importar un arxiu">Importar archivo</label><input type="file" id="cfgFile" accept=".json,.txt,application/json,text/plain" hidden></div>
+<p class="small" id="cfgMsg" role="status"></p></section>
+<p class="small" data-va="&quot;est.&quot; = estimat a partir de fotos de la botiga. Abans de trepar, cargola els braços a la tele real i comprova la distància D. Les mesures es guarden en este navegador.">"est." = estimado a partir de fotos de la tienda. Antes de taladrar, atornilla los brazos a la tele real y comprueba la distancia D. Las medidas se guardan en este navegador.</p>
+</div>
+</div>
+<script>
+{
+const CAT=[
+["Hisense","UHD A6N","55A6N",55,123.3,71.6,8.6,10.9,20.0,40.0,120583473],
+["Hisense","Mini LED U7NQ","55U7NQ",55,123.1,71.7,7.9,13.9,40.0,20.0,120685488],
+["Hisense","UHD A6N","65A6N",65,145.3,84.0,7.6,15.0,40.0,30.0,120583474],
+["Hisense","QLED E7NQ","65E7NQ",65,145.3,83.8,7.6,15.0,40.0,30.0,120583478],
+["Hisense","Mini LED U7NQ","65U7NQ",65,144.9,83.8,7.7,19.7,40.0,30.0,120773095],
+["Hisense","Mini LED U8NQ","65U8NQ",65,144.9,84.3,5.7,25.1,60.0,40.0,120852959],
+["Hisense","Mini LED U7NQ","75U7NQ",75,167.3,96.6,7.9,27.6,40.0,40.0,121381030],
+["Hisense","Mini LED U7NQ","85U7NQ",85,189.2,109.3,9.5,null,60.0,40.0,132578911],
+["LG","UHD UN71","43UN71006LB",43,97.5,57.4,8.03,8.3,30.0,30.0,79728461],
+["LG","QNED evo QNED86","55QNED86A6A",55,123.6,71.6,2.97,15.5,30.0,30.0,130441770],
+["LG","QNED evo MiniLED QNED86","55QNED86B6B",55,123.6,71.6,2.97,15.1,30.0,30.0,145751482],
+["LG","OLED B5","OLED55B56LA",55,122.8,70.8,4.59,14.3,30.0,20.0,129267009],
+["LG","OLED evo C5","OLED55C54LA",55,122.2,70.3,4.51,14.1,30.0,20.0,130441769],
+["LG","QNED80","65QNED80A6A",65,145.6,84.0,2.97,22.5,30.0,30.0,130963557],
+["LG","QNED evo QNED86","65QNED86A6A",65,145.6,84.0,2.97,22.5,30.0,30.0,130441767],
+["LG","QNED evo MiniLED QNED86","65QNED86B6B",65,145.6,84.0,2.97,21.5,30.0,30.0,145751358],
+["LG","OLED B5","OLED65B56LA",65,144.9,83.2,4.59,17.1,30.0,20.0,129297455],
+["LG","OLED evo C5","OLED65C54LA",65,144.1,82.6,4.51,16.6,30.0,20.0,130441766],
+["LG","QNED81","75QNED81B6A",75,167.7,96.5,3.09,33.3,30.0,20.0,145751365],
+["LG","QNED evo QNED86","75QNED86A6A",75,167.7,96.5,3.09,33.3,40.0,30.0,130441764],
+["LG","QNED evo MiniLED QNED86","75QNED86B6B",75,167.7,96.5,3.09,32.8,40.0,30.0,145751368],
+["LG","OLED evo C5","OLED77C54LA",77,171.1,98.2,4.71,23.5,30.0,20.0,130441763],
+["Philips","OLED809","55OLED809/12",55,122.5,70.1,11.3,17.0,30.0,30.0,120151450],
+["Philips","Ambilight PUS8919","55PUS8919/12",55,123.0,72.0,8.1,15.5,20.0,30.0,125309344],
+["Philips","OLED809","65OLED809/12",65,144.4,83.1,11.1,22.9,30.0,30.0,120151453],
+["Philips","Ambilight PUS8009","65PUS8009/12",65,144.6,83.8,9.0,14.8,40.0,30.0,121741374],
+["Philips","Ambilight PUS8919","65PUS8919/12",65,145.1,84.4,8.4,23.5,30.0,30.0,124232895],
+["Samsung","QLED Q60D","TQ55Q60DAUXXC",55,123.21,70.83,2.57,15.5,20.0,20.0,120123016],
+["Samsung","QLED Q7F","TQ55Q7FAAUXXC",55,123.41,71.08,6.03,11.3,20.0,20.0,130931256],
+["Samsung","QLED Q80D","TQ55Q80DATXXC",55,122.76,70.62,4.72,17.1,20.0,20.0,120287536],
+["Samsung","QLED Q60D","TQ65Q60DAUXXC",65,145.09,83.14,2.57,20.9,40.0,30.0,120123020],
+["Samsung","QLED Q7F","TQ65Q7FAAUXXC",65,145.29,83.4,6.06,16.7,40.0,30.0,130931253],
+["Samsung","QLED Q80D","TQ65Q80DATXXC",65,144.65,82.93,4.66,22.9,40.0,30.0,120287537],
+["Samsung","Neo QLED QN90D","TQ65QN90DATXXC",65,144.63,82.87,2.69,24.2,40.0,30.0,120287593],
+["Samsung","Crystal UHD DU7105","TU65DU7105KXXC",65,145.29,83.4,6.06,15.9,40.0,30.0,120287563],
+["Samsung","QLED Q7F","TQ75Q7FAAUXXC",75,167.75,96.24,6.11,25.3,40.0,40.0,130931246],
+["Samsung","QLED Q80D","TQ75Q80DATXXC",75,167.06,95.83,4.71,32.7,40.0,40.0,120287549],
+["TCL","QD-Mini LED C7K","55C7K",55,122.6,71.0,5.6,13.3,30.0,30.0,128857617],
+["TCL","QD-Mini LED C7K","65C7K",65,144.4,83.2,5.6,18.0,30.0,30.0,128857616],
+["TCL","Mini LED C84","65C845",65,144.6,83.6,7.9,22.0,40.0,40.0,109627970],
+["TCL","QD-Mini LED C7K","75C7K",75,166.6,96.0,5.7,24.6,30.0,30.0,128857615],
+["TCL","QD-Mini LED C7L","75C7L",75,166.6,96.0,5.7,24.6,30.0,30.0,143902712],
+["TCL","Mini LED C8L","75C8L",75,165.8,94.9,5.1,24.6,40.0,40.0,141818270]];
+const KEY='planoTV1';
+const DEF={wall:{w:320,h:260},tv:{x:160,b:90,show:true,active:0},
+models:[
+{name:'LG Mini RGB 75MRGB87',w:167.7,h:96.6,vw:30,vh:20,vb:13,kg:32.5,ghost:false},
+{name:'LG QNED86 75QNED86B6B',w:167.7,h:96.5,vw:60,vh:40,vb:17,kg:33.3,ghost:true},
+{name:'LG QNED86 65QNED86B6B',w:145.6,h:84,vw:60,vh:40,vb:17,kg:25,ghost:false},
+{name:'LG 43UN71006LB (actual)',w:97.5,h:57.4,vw:20,vh:20,vb:18,kg:8.3,ghost:false},
+{name:'LG QNED81 75QNED81B6A (VESA?)',w:167.7,h:96.5,vw:60,vh:40,vb:17,kg:33.3,ghost:false},
+{name:'LG QNED7E 75QNED7EB3A',w:166.9,h:96.3,vw:30,vh:30,vb:23,kg:22.1,ghost:false},
+{name:'LG NanoCell 75NU800B6LA (≈NU850)',w:166.9,h:96.3,vw:30,vh:30,vb:23,kg:22.1,ghost:false},
+{name:'TCL C7L 75C7L',w:166.6,h:96,vw:30,vh:30,vb:23,kg:24.6,ghost:false},
+{name:'TCL C8L 75C8L',w:166.6,h:94.9,vw:40,vh:40,vb:17,kg:28.4,ghost:false}],ver:4,
+plate:{x:160,b:100.5},
+mounts:[
+{name:'TooQ LP4390F-B',pw:89,ph:21.5,rail:4,ew:2.5,cw:7,arm:43.1,above:12.7,mg:1,vhMin:7.5,vhMax:40.5,vwMin:20,vwMax:85.5,depth:2.9,kg:70,est:false},
+{name:'ISY ITV-1300 (MediaMarkt)',pw:86,ph:20,rail:4,ew:2.5,cw:0,arm:63,above:21.5,mg:1,vhMin:20,vhMax:60,vwMin:20,vwMax:80,depth:2.05,kg:110,est:true},
+{name:'Iggual fijo 43-90" 80 kg (PcComponentes)',pw:88.5,ph:22.5,rail:4,ew:18,cw:0,arm:42.5,above:10.3,mg:1,vhMin:5,vhMax:40.2,vwMin:5,vwMax:85.4,depth:3,kg:80,est:false},
+{name:'OMB OM06129 (PcComponentes)',pw:85,ph:20,rail:4,ew:2.5,cw:0,arm:46,above:13,mg:1,vhMin:20,vhMax:40,vwMin:20,vwMax:80,depth:3.5,kg:60,est:true},
+{name:"Vogel's TVM 3605",pw:66,ph:22,rail:4,ew:2.5,cw:0,arm:46,above:12,mg:1,vhMin:10,vhMax:40,vwMin:10,vwMax:60,depth:2.2,kg:75,est:true}],mi:0,
+obs:[{name:'Paso de cables',t:'hole',x:115,y:108,w:15,h:15},{name:'Enchufes',t:'plug',x:205,y:109,w:24,h:8}],
+view:{eye:110,dist:3,plug:4},furn:{show:true,x:160,w:240,h:56},floor:{st:'unk',xa:30,ha:100,xb:450,hb:100,src:'tape',deg:0},plan:{ref:300,eye:40,cw:150,cd:150,ml:150,md:80,sofa:{dx:0,dy:0},mesa:{dx:0,dy:0},kp:[{dx:0,dy:0},{dx:0,dy:0}]},ui:{view:'wall'},site:{segs:[],defH:1000,img:null,ia:1,iw:10000,ix:0,iy:0,ir:0,io:.5},light:{az:306,lat:38.5936,lon:-0.674,date:'',hour:16,winH:220,sill:0,curtain:0,floor:500,od:3000,oh:1000,ld:0,lh:0,rd:0,rh:0}};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const $=id=>document.getElementById(id);
+let LANG='es';const tt=(es,va)=>LANG==='va'?va:es;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fd=v=>(Math.round(Math.abs(v)*100)/100).toLocaleString('es-ES',{maximumFractionDigits:2});
+const f=v=>(Math.round(v*10)/10).toLocaleString('es-ES',{maximumFractionDigits:1});
+const inter=(a,b)=>a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0;
+const oR=o=>({x0:o.x-o.w/2-.5,x1:o.x+o.w/2+.5,y0:o.y-o.h/2-.5,y1:o.y+o.h/2+.5});
+let S=null,fresh=false,note='',G={sc:1,pick:{b:'',in:0,id:0},ic:{}},drag=null,resetArm=false;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.models){S=JSON.parse(JSON.stringify(DEF));fresh=true}
+if(!S.mounts){S.mounts=JSON.parse(JSON.stringify(DEF.mounts));if(S.k)S.mounts[0]=Object.assign({},DEF.mounts[0],S.k,{name:DEF.mounts[0].name});S.mi=0}
+if(!S.mounts.some(m=>/Iggual/.test(m.name)))S.mounts.splice(1,0,JSON.parse(JSON.stringify(DEF.mounts[1])));
+if(S&&S.models&&!S.site)S.site=JSON.parse(JSON.stringify(DEF.site));if(S&&S.site){try{const im=localStorage.getItem(KEY+'i');if(im)S.site.img=im}catch(e){}}G.savedImg=S&&S.site?S.site.img:null;
+if(!S.light)S.light=JSON.parse(JSON.stringify(DEF.light));if(S.light.ld===undefined)Object.assign(S.light,{ld:0,lh:0,rd:0,rh:0});if(S.light.floor===undefined)Object.assign(S.light,{floor:500,od:3000,oh:1000});if(!S.lv){Object.assign(S.light,{lat:38.5936,lon:-0.674});S.lv=1}if(S.lv<2){S.light.az=306;S.lv=2}if(!S.light.date)S.light.date=today();
+if(!S.plan)S.plan=JSON.parse(JSON.stringify(DEF.plan));if(!S.plan.kp)S.plan.kp=[{dx:0,dy:0},{dx:0,dy:0}];if(S.plan.cw===undefined)Object.assign(S.plan,{cw:150,cd:150,ml:150,md:80});if(!S.ui)S.ui={view:'wall'};
+if(!S.furn)S.furn={show:true,x:S.tv.x,w:240,h:56};
+if(!S.floor||typeof S.floor!=='object')S.floor=JSON.parse(JSON.stringify(DEF.floor));for(const k in DEF.floor)if(S.floor[k]===undefined)S.floor[k]=DEF.floor[k];
+if(!(S.mi>=0&&S.mi<S.mounts.length))S.mi=0;S.k=S.mounts[S.mi];
+if(S.ui.lang!=='es'&&S.ui.lang!=='va')S.ui.lang=/^ca\b|^ca-/i.test(navigator.language||'')?'va':'es';LANG=S.ui.lang;
+if(!S.ver||S.ver<2){if(!S.models.some(m=>/65QNED86/.test(m.name))){const at=Math.min(2,S.models.length);S.models.splice(at,0,JSON.parse(JSON.stringify(DEF.models[2])));if(S.tv.active>=at)S.tv.active++}S.ver=2}if(S.ver<4){DEF.models.slice(4).forEach(d=>{const k=d.name.split(' (')[0];if(!S.models.some(m=>m.name.split(' (')[0]===k))S.models.push(JSON.parse(JSON.stringify(d)))});S.ver=4}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(Object.assign({},S,{site:Object.assign({},S.site,{img:null})})))}catch(e){}try{if(S.site.img!==G.savedImg){localStorage.setItem(KEY+'i',S.site.img||'');G.savedImg=S.site.img}}catch(e){}}
+function getP(p){const a=p.split('.');let o=S;if(a[0]==='m'){o=S.models[S.tv.active];a.shift()}for(const k of a)o=o[k];return o}
+function setP(p,v){const a=p.split('.');let o=S;if(a[0]==='m'){o=S.models[S.tv.active];a.shift()}const l=a.pop();for(const k of a)o=o[k];o[l]=v}
+function solids(pb,px){const k=S.k,L=px-k.pw/2,R=px+k.pw/2,T=pb+k.ph;const r=[{x0:L,x1:R,y0:T-k.rail,y1:T},{x0:L,x1:R,y0:pb,y1:pb+k.rail}];if(k.ew>0)r.push({x0:L,x1:L+k.ew,y0:pb,y1:T},{x0:R-k.ew,x1:R,y0:pb,y1:T});if(k.cw>0)r.push({x0:px-k.cw/2,x1:px+k.cw/2,y0:pb,y1:T});return r}
+function calc(){
+const M=S.models[S.tv.active],k=S.k,t=S.tv,p=S.plate,c={M,k};
+c.tvL=t.x-M.w/2;c.tvR=t.x+M.w/2;c.tvB=t.b;c.tvT=t.b+M.h;c.tvC=t.b+M.h/2;
+c.vB=t.b+M.vb;c.vT=c.vB+M.vh;c.below=k.arm-k.above-k.ph;
+c.pbMin=c.vT-k.ph-k.above+k.mg;c.pbMax=c.vB+c.below-k.mg;
+c.pb=p.b;c.pt=p.b+k.ph;c.pL=p.x-k.pw/2;c.pR=p.x+k.pw/2;c.D=c.pt-c.tvB;
+c.armsOK=c.pb>=c.pbMin-1e-6&&c.pb<=c.pbMax+1e-6;
+c.dxMax=k.pw/2-2-M.vw/2;c.hOK=Math.abs(p.x-t.x)<=c.dxMax+1e-6;
+c.vhOK=M.vh>=k.vhMin&&M.vh<=k.vhMax;c.vwOK=M.vw>=k.vwMin&&M.vw<=k.vwMax;
+c.solids=solids(c.pb,p.x);
+c.arms=[t.x-M.vw/2,t.x+M.vw/2].map(ax=>({x0:ax-1.45,x1:ax+1.45,y0:c.pb-c.below,y1:c.pt+k.above}));
+c.obs=S.obs.map(o=>{const r=oR(o),hit=c.solids.some(s=>inter(r,s));return{hit,inPlate:!hit&&r.x0>=c.pL&&r.x1<=c.pR&&r.y0>=c.pb&&r.y1<=c.pt,hidden:r.x0>=c.tvL+2&&r.x1<=c.tvR-2&&r.y0>=c.tvB+2&&r.y1<=c.tvT-2,arm:c.arms.some(a=>inter(r,a))}});
+{const F=S.floor,dx=F.xb-F.xa;c.s=F.st!=='tilt'?0:F.src==='sensor'?Math.tan((+F.deg||0)*Math.PI/180):Math.abs(dx)>=1?(F.hb-F.ha)/dx:0;c.deg=Math.atan(c.s)*180/Math.PI;c.tilt=Math.abs(c.s)>=5e-4;c.fl=(v,x)=>v+c.s*(x-t.x)}
+const d=Math.max(.5,S.view.dist)*100;c.ang=Math.atan((c.tvC-S.view.eye)/d)*180/Math.PI;c.fov=2*Math.atan(M.w/2/d)*180/Math.PI;
+return c}
+const svg=$('plan');
+function autoWall(){S.wall.w=Math.round((625-355)*S.plan.ref/168)}
+function draw(){autoWall();if(S.ui.view==='plan')return drawPlan();if(S.ui.view==='site')return drawSite();
+const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+const c=calc(),k=S.k,M=c.M,t=S.tv,wl=S.wall;
+const pl=46,pr=W<520?64:92,pt=16,pb=28;
+const sc=Math.min((W-pl-pr)/wl.w,(H-pt-pb)/wl.h);G.sc=sc;
+const ox=pl+((W-pl-pr)-wl.w*sc)/2,X=x=>ox+x*sc,Y=y=>pt+(wl.h-y)*sc,R=(r,cl,ex='')=>`<rect x="${X(r.x0)}" y="${Y(r.y1)}" width="${Math.max(0,(r.x1-r.x0)*sc)}" height="${Math.max(0,(r.y1-r.y0)*sc)}" class="${cl}" ${ex}/>`;
+let h=`<rect x="${X(0)}" y="${Y(wl.h)}" width="${wl.w*sc}" height="${wl.h*sc}" class="wallr"/>`;
+for(let x=10;x<wl.w;x+=10)h+=`<line x1="${X(x)}" x2="${X(x)}" y1="${Y(0)}" y2="${Y(wl.h)}" class="${x%50?'gr':'gr2'}"/>`;
+for(let y=10;y<wl.h;y+=10)h+=`<line x1="${X(0)}" x2="${X(wl.w)}" y1="${Y(y)}" y2="${Y(y)}" class="${y%50?'gr':'gr2'}"/>`;
+for(let y=0;y<=wl.h;y+=10){h+=`<line x1="${X(0)-(y%50?4:9)}" x2="${X(0)}" y1="${Y(y)}" y2="${Y(y)}" class="dim"/>`;if(y%50===0)h+=`<text x="${X(0)-12}" y="${Y(y)+4}" text-anchor="end" class="lbl">${y}</text>`}
+h+=`<line x1="${X(0)-10}" x2="${X(wl.w)+10}" y1="${Y(0)}" y2="${Y(0)}" class="floor"/>`+(c.tilt?`<line x1="${X(0)}" x2="${X(wl.w)}" y1="${Y(-c.s*(0-t.x))}" y2="${Y(-c.s*(wl.w-t.x))}" class="floorT"/><text x="${X(wl.w/2)}" y="${Y(0)+18}" text-anchor="middle" class="lbl" style="fill:var(--warn)">${tt('Suelo real','Terra real')}: ${fd(c.deg)}° · ${tt('baja a la','baixa a la')} ${c.s>0?tt('derecha','dreta'):tt('izquierda','esquerra')}</text>`:`<text x="${X(wl.w/2)}" y="${Y(0)+18}" text-anchor="middle" class="lbl">${tt('Suelo · pared de','Terra · paret de')} ${f(wl.w)} cm</text>`);
+S.obs.forEach((o,i)=>{const r=oR(o),st=c.obs[i];h+=`<g data-drag="o${i}">${R({x0:o.x-o.w/2,x1:o.x+o.w/2,y0:o.y-o.h/2,y1:o.y+o.h/2},'obs'+(st.hit?' bad':''),'rx="2"')}`;
+if(o.t==='hole')h+=`<circle cx="${X(o.x)}" cy="${Y(o.y)}" r="${Math.min(o.w,o.h)*.32*sc}" class="obsin"/>`;
+else if(o.t==='plug'){const n=Math.max(1,Math.round(o.w/8));for(let j=0;j<n;j++)h+=`<circle cx="${X(o.x-o.w/2+o.w*(j+.5)/n)}" cy="${Y(o.y)}" r="${Math.min(o.h*.3,o.w/n*.3)*sc}" class="obsin"/>`}
+h+=`<rect x="${X(r.x0)}" y="${Y(r.y1)}" width="${(r.x1-r.x0)*sc}" height="${(r.y1-r.y0)*sc}" class="hit"/></g>`});
+const fu=S.furn;if(fu.show){h+=`<g data-drag="furn">${R({x0:fu.x-fu.w/2,x1:fu.x+fu.w/2,y0:0,y1:fu.h},'furn','rx="2"')}<text x="${X(fu.x)}" y="${Y(fu.h/2)+4}" text-anchor="middle" class="lbl">${tt('Mueble','Moble')} ${f(fu.w)} × ${f(fu.h)}</text></g>`}
+h+=`<g data-drag="plate"><rect x="${X(c.pL)}" y="${Y(c.pt)}" width="${k.pw*sc}" height="${k.ph*sc}" class="hit"/>`+c.solids.map(s=>R(s,'steel')).join('');
+for(const ry of [c.pb+k.rail/2,c.pt-k.rail/2])for(let x=c.pL+k.ew+2;x<c.pR-k.ew-5;x+=8){if(Math.abs(x+2.5-S.plate.x)<k.cw/2+3)continue;h+=`<rect x="${X(x)}" y="${Y(ry)-k.rail*sc*.18}" width="${5*sc}" height="${k.rail*sc*.36}" rx="2" class="slot"/>`}
+h+='</g>';
+S.models.forEach((m,i)=>{if(i===t.active||!m.ghost)return;h+=R({x0:t.x-m.w/2,x1:t.x+m.w/2,y0:t.b,y1:t.b+m.h},'ghost')+`<text x="${X(t.x+m.w/2)+6}" y="${Y(t.b+m.h)+14}" text-anchor="start" class="lbl c">${esc(m.name)}</text>`});
+if(t.show){h+=`<g data-drag="tv">${R({x0:c.tvL,x1:c.tvR,y0:c.tvB,y1:c.tvT},'tv','rx="2"')}<text x="${X(c.tvL)+10}" y="${Y(c.tvT)+20}" class="tvl">${esc(fitTxt(M.name,(X(c.tvR)-X(c.tvL)-20)/8.2))}</text></g>`;
+c.arms.forEach(a=>h+=R(a,'arm'+(c.armsOK?'':' bad'),'rx="1.5" pointer-events="none"'));
+for(const x of [t.x-M.vw/2,t.x+M.vw/2])for(const y of [c.vB,c.vT])h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="3.5" class="hole" pointer-events="none"/>`;
+const yy=Y(c.tvT)-10;h+=`<line x1="${X(c.tvL)}" x2="${X(c.tvR)}" y1="${yy}" y2="${yy}" class="dim"/><line x1="${X(c.tvL)}" x2="${X(c.tvL)}" y1="${yy-5}" y2="${yy+5}" class="dim"/><line x1="${X(c.tvR)}" x2="${X(c.tvR)}" y1="${yy-5}" y2="${yy+5}" class="dim"/><text x="${X(t.x)}" y="${yy-5}" text-anchor="middle" class="lbl">${f(M.w)} cm</text>`}
+else h+=`<g data-drag="tv">${R({x0:c.tvL,x1:c.tvR,y0:c.tvB,y1:c.tvT},'tvo','rx="2"')}${R({x0:c.tvL,x1:c.tvR,y0:c.tvB,y1:c.tvT},'hit')}</g>`;
+{const yb=Y(c.tvB)+16,hd=(x0,x1,l)=>{if(x1-x0<1)return'';const a=X(x0),b=X(x1);return`<line x1="${a}" x2="${b}" y1="${yb}" y2="${yb}" class="dim"/><line x1="${a}" x2="${a}" y1="${yb-5}" y2="${yb+5}" class="dim"/><line x1="${b}" x2="${b}" y1="${yb-5}" y2="${yb+5}" class="dim"/><text x="${(a+b)/2}" y="${yb-5}" text-anchor="middle" class="lbl">${l}</text>`};
+h+=hd(0,c.tvL,`${f(c.tvL)} cm`)+hd(c.tvR,wl.w,`${f(wl.w-c.tvR)} cm`);
+const yp=Y((c.pb+c.pt)/2),pa=X(0),pbx=X(c.pL);if(c.pL>1)h+=`<line x1="${pa}" x2="${pbx}" y1="${yp}" y2="${yp}" class="dim" stroke-dasharray="4 3"/><text x="${(pa+pbx)/2}" y="${yp-5}" text-anchor="middle" class="lbl c">${f(c.pL)} cm</text>`}
+const items=(S.furn.show?[[S.furn.h,'mueble',X(S.furn.x+S.furn.w/2)]]:[]).concat([[c.tvB,'TV',X(c.tvR),c.fl(c.tvB,c.tvR)],[c.pb,'placa',X(c.pR),c.fl(c.pb,c.pR)],[c.pt,'placa',X(c.pR),c.fl(c.pt,c.pR)],[c.tvT,'TV',X(c.tvR),c.fl(c.tvT,c.tvR)]]).sort((a,b)=>a[0]-b[0]);
+const xr=X(wl.w)+12;let last=1e9;
+for(const [v,l,ex,vm] of items){const yp=Y(v),ly=Math.min(yp,last-15);last=ly;h+=`<line x1="${Math.min(ex,X(wl.w))}" x2="${xr}" y1="${yp}" y2="${yp}" class="dim" stroke-dasharray="2 3"/><line x1="${xr}" x2="${xr+5}" y1="${yp}" y2="${ly}" class="dim"/><text x="${xr+7}" y="${ly+4}" class="lbl${l==='placa'?' c':''}">${f(vm===undefined?v:vm)}${W<520?'':' '+(l==='mueble'?tt('mueble','moble'):l)}</text>`}
+svg.innerHTML=h}
+const ROOMS=[{n:'Comedor',on:0,p:[[355,55],[622,55],[622,350],[355,350]]},{n:'Salón',on:1,p:[[355,350],[628,350],[628,620],[355,620]]},{n:'Entrada',on:0,p:[[262,190],[355,190],[355,620],[262,620]]},{n:'Cocina',on:0,p:[[38,195],[262,195],[262,620],[38,620]]},{n:'',on:0,sep:1,p:[[40,50],[330,50],[330,185],[40,185]]}];
+const OUTER=[[38,195],[345,195],[345,55],[622,55],[628,620],[38,620]];
+const SOFA=[[388,355],[602,355],[602,452],[495,452],[495,405],[388,405]];
+const WINS=[{x:623,y0:165,y1:275},{x:628,y0:422,y1:527}];
+function planGeo(){const s=S.plan.ref/168,X=px=>(px-355)*s,Y=py=>(620-py)*s,sf=S.plan.sofa,ms=S.plan.mesa,L=(625-355)*s;
+const outer=OUTER.map(([a,b])=>[X(a),Y(b)]);const rooms=ROOMS.map(r=>({n:r.n,on:r.on,sep:r.sep,p:r.p.map(([a,b])=>[X(a),Y(b)])}));
+const sp=S.plan,F=sp.ref+sf.dy,R=X(602)+sf.dx,B=F+sp.cd;
+const sofa=[[R-sp.cw-sp.ml,B],[R,B],[R,F],[R-sp.cw,F],[R-sp.cw,B-sp.md],[R-sp.cw-sp.ml,B-sp.md]];
+const mesa={x0:X(447)+ms.dx,x1:X(540)+ms.dx,y0:Y(278)+ms.dy,y1:Y(125)+ms.dy};
+const isla={x0:X(162),x1:X(207),y0:Y(510),y1:Y(348)};
+const win=WINS.map(w=>({x:X(w.x),y0:Y(w.y1),y1:Y(w.y0)}));
+const M=S.models[S.tv.active],tvX=L*(1-S.tv.x/S.wall.w),tvL=tvX-M.w/2,tvR=tvX+M.w/2,e=S.plan.eye;
+const seats=[{n:tt('Chaise del sofá','Chaise del sofà'),x:R-sp.cw/2,y:B-e},{n:tt('Sofá, centro','Sofà, centre'),x:R-sp.cw-sp.ml/2,y:B-e},{n:tt('Sofá, extremo','Sofà, extrem'),x:R-sp.cw-sp.ml+30,y:B-e},{n:tt('Mesa, cabecera lejana','Taula, capçalera llunyana'),x:(mesa.x0+mesa.x1)/2,y:mesa.y1+35},{n:tt('Mesa, lado entrada','Taula, costat de l\'entrada'),x:mesa.x0-30,y:(mesa.y0+mesa.y1)/2},{n:tt('Mesa, lado balcón','Taula, costat del balcó'),x:mesa.x1+30,y:(mesa.y0+mesa.y1)/2},{n:tt('Cocina, isla lado superior','Cuina, illa costat superior'),x:X(184.5)+S.plan.kp[0].dx,y:Y(348)+35+S.plan.kp[0].dy,k:0},{n:tt('Cocina, isla lado derecho','Cuina, illa costat dret'),x:X(207)+35+S.plan.kp[1].dx,y:Y(429)+S.plan.kp[1].dy,k:1}];
+for(const st of seats){const dx=st.x-tvX;st.d=Math.hypot(dx,st.y);st.ang=Math.atan2(Math.abs(dx),st.y)*180/Math.PI;st.fov=(Math.atan2(tvR-st.x,st.y)-Math.atan2(tvL-st.x,st.y))*180/Math.PI;st.cls=st.ang<=15?'ok':st.ang<=30?'warn':'bad';
+st.refl=win.some(w=>{for(let i=0;i<=10;i++){const wy=w.y0+(w.y1-w.y0)*i/10,t=st.y/(st.y+wy),xx=st.x+(w.x-st.x)*t;if(xx>=tvL&&xx<=tvR)return true}return false})}
+return{s,X,Y,L,outer,rooms,sofa,mesa,isla,win,tvX,tvL,tvR,M,seats,sofaDist:F,sofaX:R-sp.cw/2,chaise:{x0:R-sp.cw,x1:R,y0:F,y1:B}}}
+const RAD=Math.PI/180,DIRS=[['Norte',0],['Noreste',45],['Este',90],['Sureste',135],['Sur',180],['Suroeste',225],['Oeste',270],['Noroeste',315]],DIRN={es:DIRS.map(d=>d[0]),va:['Nord','Nord-est','Est','Sud-est','Sud','Sud-oest','Oest','Nord-oest']};
+const MESES=()=>tt('ene feb mar abr may jun jul ago sep oct nov dic','gen febr març abr maig juny jul ag set oct nov des').split(' ');
+function sunPos(){const L=S.light,[yy,mm,dd]=String(L.date||today()).split('-').map(Number),N=Math.round((Date.UTC(yy,mm-1,dd)-Date.UTC(yy,0,0))/864e5),dst=(mm>3&&mm<10)||(mm===3&&dd>=25)||(mm===10&&dd<25);
+const dec=23.44*Math.sin(2*Math.PI*(284+N)/365)*RAD,Bq=2*Math.PI*(N-81)/364,eot=9.87*Math.sin(2*Bq)-7.53*Math.cos(Bq)-1.5*Math.sin(Bq);
+const sol=L.hour-(dst?2:1)+L.lon/15+eot/60,H=(sol-12)*15*RAD,ph=L.lat*RAD;
+const alt=Math.asin(Math.sin(ph)*Math.sin(dec)+Math.cos(ph)*Math.cos(dec)*Math.cos(H))/RAD,az=(Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(ph)-Math.tan(dec)*Math.cos(ph))/RAD+540)%360;return{alt,az}}
+function lightGeo(g){const L=S.light,sp=sunPos(),rel=((sp.az-L.az+540)%360)-180,day=sp.alt>0,enters=sp.alt>0.5&&Math.abs(rel)<90&&L.curtain<2;
+const dir=[-Math.cos(rel*RAD),Math.sin(rel*RAD)],ta=Math.tan(Math.max(sp.alt,0.5)*RAD),top=L.sill+L.winH,tanA=Math.tan(Math.max(sp.alt,0)*RAD),cr=Math.cos(rel*RAD),sr=Math.sin(rel*RAD),u=[cr,-sr];let patches=[],hit=0,tot=0;
+const segs=S.site.segs,hits=(px,py)=>{const r=[];for(const sg of segs){const d0=sg.b[0]-sg.a[0],d1=sg.b[1]-sg.a[1],det=-u[0]*d1+d0*u[1];if(Math.abs(det)<1e-9)continue;const e0=sg.a[0]-px,e1=sg.a[1]-py,t=(e0*(-d1)+d0*e1)/det,q=(u[0]*e1-u[1]*e0)/det;if(t>1&&q>=0&&q<=1)r.push({t,h:sg.h})}return r},
+zreq=(px,py)=>hits(px,py).reduce((z,o)=>Math.max(z,o.h-L.floor-o.t*tanA),-1e9);
+const obs=[{t:L.od/Math.max(cr,1e-3),h:L.oh}];if(rel<0&&L.lh>0&&L.ld>0)obs.push({t:L.ld/Math.max(-sr,1e-3),h:L.lh});if(rel>0&&L.rh>0&&L.rd>0)obs.push({t:L.rd/Math.max(sr,1e-3),h:L.rh});
+const zLeg=obs.reduce((z,o)=>Math.max(z,o.h-L.floor-o.t*tanA),-1e9);
+const zmins=g.win.map(w=>{if(!segs.length)return Math.min(top,Math.max(L.sill,zLeg));let a=0;for(let i=0;i<5;i++){const y=w.y0+(w.y1-w.y0)*(i+.5)/5;a+=Math.min(top,Math.max(L.sill,zreq(w.x+2,y)))}return a/5});
+const blocked=enters&&zmins.every(z=>z>=top-1),part=enters&&!blocked&&zmins.some(z=>z>L.sill+1),blockAng=0;
+if(enters&&!blocked){patches=g.win.map((w,i)=>zmins[i]>=top-1?null:[[w.y0,zmins[i]],[w.y1,zmins[i]],[w.y1,top],[w.y0,top]].map(([y,z])=>{const t=z/ta;return[w.x+dir[0]*t,y+dir[1]*t]})).filter(Boolean);
+const tvB=S.tv.b,tvT=S.tv.b+g.M.h;g.win.forEach((w,wi)=>{const zm=zmins[wi];for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){const y=w.y0+(w.y1-w.y0)*i/8,z=zm+(top-zm)*j/8;tot++;if(dir[1]>=0||zm>=top-1)continue;const t=-y/dir[1],x=w.x+dir[0]*t,zz=z-t*ta;if(x>=g.tvL&&x<=g.tvR&&zz>=tvB&&zz<=tvT)hit++}})}
+const ro=((sp.az-(L.az+180)+540)%360)-180,bounce=day&&sp.alt>2&&Math.abs(ro)<90&&L.curtain<2?Math.min(1,Math.sin(sp.alt*RAD)*Math.cos(ro*RAD)*2.2)*(L.curtain===1?.5:1):0;
+const near=patches.some(pg=>pg.some(([x,y])=>y<120&&x>g.tvL-60&&x<g.tvR+60));
+const lvl=!day||L.curtain===2?0:enters&&!blocked?(near?3:2):bounce>.45?2:1;
+return{hits,u,tanA,zmins,blocked,part,blockAng,sp,rel,ro,day,enters,dir,patches,screen:tot?hit/tot:0,near,lvl,bounce}}
+function drawPlan(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const g=planGeo();
+const xmin=g.X(38),xmax=g.X(628),ymax=g.Y(40),rot=S.ui.northUp?S.light.az-90:0,ra=rot*RAD,rc=Math.abs(Math.cos(ra)),rs=Math.abs(Math.sin(ra)),wc=xmax-xmin,k=Math.min((W-40)/(wc*rc+ymax*rs),(H-60)/(wc*rs+ymax*rc));G.pk=k;G.rot=ra;
+const ox=W/2-(xmin+xmax)/2*k,oy=(H-24)/2-ymax*k/2,sx=x=>ox+x*k,sy=y=>oy+(ymax-y)*k,poly=(p,cl,ex='')=>`<polygon points="${p.map(([a,b])=>sx(a)+','+sy(b)).join(' ')}" class="${cl}" ${ex}/>`,rr=(r,cl,ex='')=>`<rect x="${sx(r.x0)}" y="${sy(r.y1)}" width="${(r.x1-r.x0)*k}" height="${(r.y1-r.y0)*k}" class="${cl}" ${ex}/>`;
+let h='';for(const r of g.rooms){h+=poly(r.p,'room'+(r.on?' on':'')+(r.sep?' sep':''));if(r.n){const pos={Comedor:[400,320],'Salón':[392,480],Entrada:[308,400],Cocina:[110,560]}[r.n];h+=`<text x="${sx(g.X(pos[0]))}" y="${sy(g.Y(pos[1]))}" text-anchor="middle" dominant-baseline="central" class="lbl">${tt(r.n,{Comedor:'Menjador','Salón':'Saló',Entrada:'Entrada',Cocina:'Cuina'}[r.n])}</text>`}}
+h+=poly(g.outer,'outer');
+const lg=lightGeo(g);h+=`<defs><clipPath id="rclip">${poly(g.outer,'')}</clipPath><radialGradient id="glow"><stop offset="0" stop-color="#ffd66b" stop-opacity="${(0.15+0.5*lg.bounce).toFixed(2)}"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient></defs><g clip-path="url(#rclip)">`+(lg.bounce>0.05?g.win.map(w=>`<circle cx="${sx(w.x)}" cy="${sy((w.y0+w.y1)/2)}" r="${(220+260*lg.bounce)*k}" fill="url(#glow)"/>`).join(''):'')+lg.patches.map(pg=>poly(pg,'sunp'+(S.light.curtain===1?' soft':''))).join('')+'</g>';
+if(lg.day&&Math.abs(lg.rel)<90){const w=g.win[1],mx=w.x,my=(w.y0+w.y1)/2,ux=-lg.dir[0],uy=-lg.dir[1],ex=mx+ux*90,ey=my+uy*90;h+=`<line x1="${sx(mx)}" y1="${sy(my)}" x2="${sx(ex)}" y2="${sy(ey)}" class="sunl"/><circle cx="${sx(ex)}" cy="${sy(ey)}" r="10" class="sunc"/>`}
+let hf='';{const an=(-S.light.az+rot)*RAD,vx=Math.cos(an),vy=-Math.sin(an),cx=W-34,cy=46,L2=20;hf+=`<line x1="${cx-vx*L2}" y1="${cy+vy*L2}" x2="${cx+vx*L2}" y2="${cy-vy*L2}" class="nar"/><circle cx="${cx+vx*L2}" cy="${cy-vy*L2}" r="3.5" fill="var(--ink)"/><text x="${cx+vx*(L2+12)}" y="${cy-vy*(L2+12)+4}" text-anchor="middle" class="lbl">N</text>`}
+for(const w of g.win)h+=`<line x1="${sx(w.x)}" x2="${sx(w.x)}" y1="${sy(w.y0)}" y2="${sy(w.y1)}" class="win"/><text x="${sx(w.x)-8}" y="${sy((w.y0+w.y1)/2)+4}" text-anchor="end" class="lbl c">${tt('Balcón','Balcó')}</text>`;
+h+=rr(g.isla,'pfurn','rx="6"');
+for(const st of g.seats)h+=`<line x1="${sx(st.x)}" y1="${sy(st.y)}" x2="${sx(g.tvX)}" y2="${sy(0)}" class="sl ${st.cls}"/>`;
+h+=`<g data-drag="pl-mesa">${rr(g.mesa,'pfurn')}<text x="${sx((g.mesa.x0+g.mesa.x1)/2)}" y="${sy((g.mesa.y0+g.mesa.y1)/2)+4}" text-anchor="middle" class="lbl">${tt('Mesa','Taula')}</text></g>`;
+h+=`<g data-drag="pl-sofa">${poly(g.sofa,'pfurn')}<text x="${sx((g.chaise.x0+g.chaise.x1)/2)}" y="${sy(g.chaise.y0+28)}" text-anchor="middle" class="lbl">${tt('Sofá','Sofà')}</text></g>`;
+g.seats.forEach((st,i)=>h+=(st.k!==undefined?`<g data-drag="pl-k${st.k}">`:'')+`<circle cx="${sx(st.x)}" cy="${sy(st.y)}" r="11" class="seat ${st.cls}"/><text x="${sx(st.x)}" y="${sy(st.y)}" text-anchor="middle" dominant-baseline="central" class="seatn" pointer-events="none">${i+1}</text>`+(st.k!==undefined?'</g>':''));
+const dxl=sx(g.sofaX);h+=`<line x1="${dxl}" x2="${dxl}" y1="${sy(0)}" y2="${sy(g.sofaDist)}" class="dim" stroke-dasharray="4 3"/><text x="${dxl+6}" y="${sy(g.sofaDist/2)}" class="lbl">${f(g.sofaDist/100)} m</text>`;
+h+=`<g data-drag="pl-tv"><rect x="${sx(g.tvL)}" y="${sy(9)}" width="${g.M.w*k}" height="${Math.max(6,9*k)}" class="tv" rx="2"/><rect x="${sx(g.tvL)}" y="${sy(30)}" width="${g.M.w*k}" height="${30*k}" class="hit"/></g><text x="${sx(g.tvX)}" y="${sy(9)-6}" text-anchor="middle" class="lbl">TV ${f(g.M.w)} cm</text>`;
+{const L=S.light,[yy,mm,dd]=String(L.date).split('-').map(Number),hh=Math.floor(L.hour),mi=Math.round((L.hour-hh)*60),MES=MESES();hf+=`<rect x="10" y="10" width="210" height="34" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="22" y="33" style="font:600 17px 'Space Grotesk',sans-serif" fill="var(--ink)">${dd} ${MES[mm-1]||''} ${yy} · ${hh}:${String(mi).padStart(2,'0')}</text>`}
+const bx=16,by=H-14;hf+=`<line x1="${bx}" x2="${bx+100*k}" y1="${by}" y2="${by}" class="dim" stroke-width="3"/><text x="${bx+100*k+6}" y="${by+4}" class="lbl">1 m</text>`;
+if(rot)h=h.replace(/<text x="([^"]+)" y="([^"]+)"/g,(m,a,b)=>`${m} transform="rotate(${-rot} ${a} ${b})"`);
+svg.innerHTML=`<g transform="rotate(${rot} ${W/2} ${H/2})">${h}</g>${hf}`}
+G.sv={z:1,px:0,py:0};
+function siteView(W,H){const g=planGeo(),xs=g.outer.map(p=>p[0]),ys=g.outer.map(p=>p[1]),m=2500,x0=Math.min(...xs)-m,x1=Math.max(...xs)+m,y0=Math.min(...ys)-m,y1=Math.max(...ys)+m,rot=S.ui.northUp?S.light.az-90:0,ra=rot*RAD,rc=Math.abs(Math.cos(ra)),rs=Math.abs(Math.sin(ra)),bw=x1-x0,bh=y1-y0,k0=Math.min((W-30)/(bw*rc+bh*rs),(H-30)/(bw*rs+bh*rc));
+return{g,W,H,rot,ra,k:k0*G.sv.z,cx:(x0+x1)/2+G.sv.px,cy:(y0+y1)/2+G.sv.py}}
+function toPlan(e){const v=G.site,r=svg.getBoundingClientRect(),dx=e.clientX-r.left-v.W/2,dy=e.clientY-r.top-v.H/2,c=Math.cos(v.ra),sn=Math.sin(v.ra),x=dx*c+dy*sn,y=-dx*sn+dy*c;return[Math.round((v.cx+x/v.k)/10)*10,Math.round((v.cy-y/v.k)/10)*10]}
+function drawSite(){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const v=siteView(W,H);G.site=v;const g=v.g,k=v.k,sx=x=>W/2+(x-v.cx)*k,sy=y=>H/2-(y-v.cy)*k,lg=lightGeo(g),L=S.light,st=S.site;
+let h=`<rect x="-5000" y="-5000" width="10000" height="10000" fill="transparent" data-bg="1"/>`;
+const step=k>0.08?500:1000,span=Math.max(W,H)/k;for(let x=Math.floor((v.cx-span)/step)*step;x<v.cx+span;x+=step)h+=`<line x1="${sx(x)}" x2="${sx(x)}" y1="${sy(v.cy-span)}" y2="${sy(v.cy+span)}" class="grid5" pointer-events="none"/>`;for(let y=Math.floor((v.cy-span)/step)*step;y<v.cy+span;y+=step)h+=`<line x1="${sx(v.cx-span)}" x2="${sx(v.cx+span)}" y1="${sy(y)}" y2="${sy(y)}" class="grid5" pointer-events="none"/>`;
+if(st.img){const iw=st.iw*k,ih=st.iw*st.ia*k,cx=sx(st.ix),cy=sy(st.iy),ang=-(S.light.az-90)+st.ir;h+=`<image href="${st.img}" x="${cx-iw/2}" y="${cy-ih/2}" width="${iw}" height="${ih}" opacity="${st.io}" transform="rotate(${ang} ${cx} ${cy})" preserveAspectRatio="none" pointer-events="none"/>`}
+h+=`<polygon points="${g.outer.map(([a,b])=>sx(a)+','+sy(b)).join(' ')}" class="flat" pointer-events="none"/>`;for(const w of g.win)h+=`<line x1="${sx(w.x)}" x2="${sx(w.x)}" y1="${sy(w.y0)}" y2="${sy(w.y1)}" class="win" pointer-events="none"/>`;
+if(lg.day&&Math.abs(lg.rel)<90&&L.curtain<2){const zm=L.sill+L.winH/2;for(const w of g.win)for(const f0 of [0.1,0.5,0.9]){const py=w.y0+(w.y1-w.y0)*f0,px=w.x+2;let tb=Infinity;for(const o of lg.hits(px,py))if(o.h-L.floor-zm>o.t*lg.tanA)tb=Math.min(tb,o.t);const T=Math.min(tb,6000);h+=`<line x1="${sx(px)}" y1="${sy(py)}" x2="${sx(px+lg.u[0]*T)}" y2="${sy(py+lg.u[1]*T)}" class="ray${tb<Infinity?' bad':''}" pointer-events="none"/>`}}
+if(lg.day){const xs=g.outer.map(q=>q[0]),ys=g.outer.map(q=>q[1]),hx=(Math.min(...xs)+Math.max(...xs))/2,hy=(Math.min(...ys)+Math.max(...ys))/2,R=Math.min(W,H)*0.42/k,ex=hx+lg.u[0]*R,ey=hy+lg.u[1]*R,inn=Math.abs(lg.rel)<90,nm=DIRS.reduce((a,b)=>Math.abs(((lg.sp.az-b[1]+540)%360)-180)<Math.abs(((lg.sp.az-a[1]+540)%360)-180)?b:a)[0];
+h+=`<line x1="${sx(hx)}" y1="${sy(hy)}" x2="${sx(ex)}" y2="${sy(ey)}" class="sunl" pointer-events="none"/><circle cx="${sx(ex)}" cy="${sy(ey)}" r="14" class="sunc" pointer-events="none"/><text x="${sx(ex)}" y="${sy(ey)+32}" text-anchor="middle" class="lbl">Sol ${Math.round(lg.sp.alt)}° · ${nm}${inn?'':tt(' (por detrás de la fachada)',' (per darrere de la façana)')}</text>`}
+st.segs.forEach((sg,i)=>{const c=sg.h>=1500?'#8a1c2b':sg.h>=900?'#c1121f':sg.h>=500?'#e07a1f':'#8a93ad',mx=(sg.a[0]+sg.b[0])/2,my=(sg.a[1]+sg.b[1])/2;h+=`<line x1="${sx(sg.a[0])}" y1="${sy(sg.a[1])}" x2="${sx(sg.b[0])}" y2="${sy(sg.b[1])}" class="seg" stroke="${c}" data-drag="sg-${i}-m"/><circle cx="${sx(sg.a[0])}" cy="${sy(sg.a[1])}" r="8" class="segh" data-drag="sg-${i}-a"/><circle cx="${sx(sg.b[0])}" cy="${sy(sg.b[1])}" r="8" class="segh" data-drag="sg-${i}-b"/><text x="${sx(mx)}" y="${sy(my)-10}" text-anchor="middle" class="lbl">${i+1}: ${f(sg.h/100)} m</text>`});
+if(G.pend)h+=`<circle cx="${sx(G.pend[0])}" cy="${sy(G.pend[1])}" r="7" fill="var(--cob)" pointer-events="none"/>`;
+if(v.rot)h=h.replace(/<text x="([^"]+)" y="([^"]+)"/g,(m,a,b)=>`${m} transform="rotate(${-v.rot} ${a} ${b})"`);
+let hf='';{const an=(-S.light.az+v.rot)*RAD,vx=Math.cos(an),vy=-Math.sin(an),cx=W-34,cy=46,L2=20;hf+=`<line x1="${cx-vx*L2}" y1="${cy+vy*L2}" x2="${cx+vx*L2}" y2="${cy-vy*L2}" class="nar"/><circle cx="${cx+vx*L2}" cy="${cy-vy*L2}" r="3.5" fill="var(--ink)"/><text x="${cx+vx*(L2+12)}" y="${cy-vy*(L2+12)+4}" text-anchor="middle" class="lbl">N</text>`}
+{const [yy,mm,dd]=String(L.date).split('-').map(Number),hh=Math.floor(L.hour),mi=Math.round((L.hour-hh)*60),MES=MESES();hf+=`<rect x="10" y="10" width="210" height="34" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="22" y="33" style="font:600 17px 'Space Grotesk',sans-serif" fill="var(--ink)">${dd} ${MES[mm-1]||''} ${yy} · ${hh}:${String(mi).padStart(2,'0')}</text>`}
+const bl=k*1000;hf+=`<line x1="16" x2="${16+bl}" y1="${H-14}" y2="${H-14}" class="dim" stroke-width="3"/><text x="${22+bl}" y="${H-10}" class="lbl">10 m</text>`;
+svg.innerHTML=`<g transform="rotate(${v.rot} ${W/2} ${H/2})">${h}</g>${hf}`}
+G.tp=new Map();G.tap=null;G.pinch=null;G.multi=false;
+function siteUndo(){const d=G.sdrag;if(!d)return;if(d.seg){d.seg.a=d.a0;d.seg.b=d.b0}else if(d.map){S.site.ix=d.ix;S.site.iy=d.iy}G.sdrag=null}
+function pinchStart(){const [p1,p2]=[...G.tp.values()],r=svg.getBoundingClientRect();G.pinch={d:Math.max(10,Math.hypot(p1.x-p2.x,p1.y-p2.y)),mx:(p1.x+p2.x)/2-r.left,my:(p1.y+p2.y)/2-r.top}}
+function siteDown(e){svg.setPointerCapture(e.pointerId);e.preventDefault();G.tp.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(G.tp.size>1){G.multi=true;G.tap=null;siteUndo();pinchStart();draw();return}
+if(G.multi)return;
+const t=e.target,dd=t.closest('[data-drag]'),p=toPlan(e),m=S.ui.smode||'draw',touch=e.pointerType!=='mouse';
+if(dd&&dd.dataset.drag.startsWith('sg-')&&m!=='map'&&!(touch&&m==='draw')){const [,i,end]=dd.dataset.drag.split('-'),sg=S.site.segs[+i];G.sdrag={seg:sg,end,p0:p,a0:sg.a.slice(),b0:sg.b.slice()};return}
+if(m==='map'&&S.site.img){G.sdrag={map:1,p0:p,ix:S.site.ix,iy:S.site.iy};return}
+G.sdrag={pan:1,cx:e.clientX,cy:e.clientY,px:G.sv.px,py:G.sv.py,lazy:m==='draw'};
+if(m==='draw')G.tap={id:e.pointerId,x:e.clientX,y:e.clientY,p,t:Date.now(),tol:touch?12:5}}
+function siteMove(e){if(G.tp.has(e.pointerId))G.tp.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(G.pinch){if(G.tp.size<2)return;const [p1,p2]=[...G.tp.values()],r=svg.getBoundingClientRect(),d=Math.max(10,Math.hypot(p1.x-p2.x,p1.y-p2.y)),mx=(p1.x+p2.x)/2-r.left,my=(p1.y+p2.y)/2-r.top,pc=G.pinch,v=G.site;
+if(v){const dx=mx-pc.mx,dy=my-pc.my,c=Math.cos(v.ra),sn=Math.sin(v.ra);G.sv.px-=(dx*c+dy*sn)/v.k;G.sv.py+=(-dx*sn+dy*c)/v.k}
+G.pinch={d,mx,my};zoomBy(d/pc.d,mx,my);return}
+const d=G.sdrag;if(!d||G.multi)return;
+if(G.tap){if(Math.hypot(e.clientX-G.tap.x,e.clientY-G.tap.y)<G.tap.tol)return;G.tap=null}
+if(d.pan){const v=G.site,dx=e.clientX-d.cx,dy=e.clientY-d.cy,c=Math.cos(v.ra),sn=Math.sin(v.ra);G.sv.px=d.px-(dx*c+dy*sn)/v.k;G.sv.py=d.py+(-dx*sn+dy*c)/v.k;return draw()}
+const p=toPlan(e),dx=p[0]-d.p0[0],dy=p[1]-d.p0[1];if(d.map){S.site.ix=d.ix+dx;S.site.iy=d.iy+dy}else{if(d.end!=='b')d.seg.a=[d.a0[0]+dx,d.a0[1]+dy];if(d.end!=='a')d.seg.b=[d.b0[0]+dx,d.b0[1]+dy]}draw();RES()}
+function siteUp(e,cancel){G.tp.delete(e.pointerId);
+if(G.multi){if(G.tp.size<2)G.pinch=null;if(!G.tp.size){G.multi=false;G.sdrag=null;save()}return}
+const tp=G.tap;G.tap=null;
+if(cancel){siteUndo();return}
+if(tp&&tp.id===e.pointerId&&Date.now()-tp.t<800){G.sdrag=null;const p=tp.p;
+if(!G.pend){G.pend=p;draw()}else{if(Math.hypot(p[0]-G.pend[0],p[1]-G.pend[1])>50){S.site.segs.push({a:G.pend,b:p,h:S.site.defH})}G.pend=null;forms();update()}return}
+if(G.sdrag){const wasSeg=G.sdrag.seg;G.sdrag=null;save();if(wasSeg)forms()}}
+function zoomBy(f,cx,cy){const v=G.site;if(!v)return;const nz=Math.min(40,Math.max(0.2,G.sv.z*f));if(cx!==undefined){const dx=cx-v.W/2,dy=cy-v.H/2,c=Math.cos(v.ra),sn=Math.sin(v.ra),x=(dx*c+dy*sn)/v.k,y=(-dx*sn+dy*c)/v.k,k2=v.k*nz/G.sv.z;G.sv.px+=x-x*v.k/k2;G.sv.py-=y-y*v.k/k2}G.sv.z=nz;draw()}
+function planRes(){const g=planGeo(),c0=g.seats[0],dg=g.M.w*Math.hypot(1,9/16)/2.54;
+const lo=c0.d/1.6/2.54/Math.hypot(1,9/16)*Math.hypot(16,9)/16,hi=c0.d/1.2/2.54/Math.hypot(1,9/16)*Math.hypot(16,9)/16;
+const nd=Math.round(c0.d)/100;if(S.view.dist!==nd)S.view.dist=nd;
+const lg=lightGeo(g),L=S.light,hh=Math.floor(L.hour),mi=Math.round((L.hour-hh)*60),_hl=$('hourLbl'),lv=tt(['Baja','Media','Alta','Muy alta'],['Baixa','Mitjana','Alta','Molt alta'])[lg.lvl],cn=d=>DIRS.reduce((a,b)=>Math.abs(((d-b[1]+540)%360)-180)<Math.abs(((d-a[1]+540)%360)-180)?b:a)[0];
+if(_hl)_hl.textContent=`${hh}:${String(mi).padStart(2,'0')}`;
+let h=`<div class="figs"><div class="fv key"><span>${tt('Hora simulada','Hora simulada')}</span><b>${hh}:${String(mi).padStart(2,'0')}</b></div><div class="fv"><span>${tt('Altura del sol','Altura del sol')}</span><b>${lg.day?`${Math.round(lg.sp.alt)}°`:tt('De noche','De nit')}</b></div><div class="fv"><span>${tt('Sol desde el','Sol des del')}</span><b>${lg.day?cn(lg.sp.az):'—'}</b></div><div class="fv"><span>${tt('Luz en el salón','Llum al saló')}</span><b>${lv}</b></div><div class="fv"><span>${tt('Sol directo en la pantalla','Sol directe a la pantalla')}</span><b>${Math.round(lg.screen*100)} %</b></div></div><ul class="chk">`;
+h+=!lg.day?chk('ok',tt('A esta hora no hay sol.','A esta hora no hi ha sol.')):L.curtain===2?chk('ok',tt('Cortinas opacas cerradas: el sol no entra.','Cortines opaques tancades: el sol no entra.')):lg.blocked?chk('ok',tt(`El sol está del lado de los balcones, pero tan bajo (${Math.round(lg.sp.alt)}°) que lo tapan los edificios.`,`El sol està del costat dels balcons, però tan baix (${Math.round(lg.sp.alt)}°) que el tapen els edificis.`)):lg.enters?chk(lg.near?'warn':'ok',tt(`El sol entra${lg.part?' (solo por la parte alta de los balcones; la baja la tapan los edificios)':''} por los balcones${L.curtain===1?' (filtrado por el visillo)':''}: mancha amarilla en la planta.${lg.near?' Llega cerca de la tele.':''}`,`El sol entra${lg.part?' (només per la part alta dels balcons; la baixa la tapen els edificis)':''} pels balcons${L.curtain===1?' (filtrat per la cortina fina)':''}: taca groga en la planta.${lg.near?' Arriba prop de la tele.':''}`)):chk('ok',tt(`El sol está ${lg.day?`al ${cn(lg.sp.az)}`:''} y no entra directo por una fachada orientada al ${cn(L.az)}; solo entra luz difusa.`,`El sol està ${lg.day?`al ${cn(lg.sp.az)}`:''} i no entra directe per una façana orientada al ${cn(L.az)}; només entra llum difusa.`));
+if(lg.bounce>0.05)h+=chk(lg.bounce>.45?'warn':'ok',tt(`Luz rebotada: el sol (${cn(lg.sp.az)}) ilumina la plaza y las fachadas de enfrente, y esa luz entra difusa por los balcones (resplandor amarillo en la planta)${lg.bounce>.45?'. Es fuerte: el salón estará muy luminoso aunque no entre sol directo':''}.`,`Llum rebotada: el sol (${cn(lg.sp.az)}) il·lumina la plaça i les façanes d'enfront, i eixa llum entra difusa pels balcons (resplendor groc en la planta)${lg.bounce>.45?'. És forta: el saló estarà molt lluminós encara que no hi entre sol directe':''}.`));
+h+=lg.screen>0?chk('bad',tt(`El sol da directamente en un ${Math.round(lg.screen*100)} % de la pantalla: a esa hora habrá que cerrar cortinas.`,`El sol dona directament en un ${Math.round(lg.screen*100)} % de la pantalla: a eixa hora caldrà tancar les cortines.`)):chk('ok',tt('El sol no da directamente en la pantalla.','El sol no dona directament en la pantalla.'));
+h+=chk(lg.lvl>=2?'warn':'ok',tt(['Con poca luz cualquier tele va bien.','Con luz difusa basta con unos 400–500 nits de brillo real.','Con sol o mucha luz rebotada conviene una tele de 600 nits o más y buen antirreflejos.','Con sol cerca de la tele, lo ideal es más de 800 nits (TCL C7L, Hisense U7S Pro) o correr el visillo.'],['Amb poca llum qualsevol tele va bé.',"Amb llum difusa n'hi ha prou amb uns 400–500 nits de brillantor real.",'Amb sol o molta llum rebotada convé una tele de 600 nits o més i un bon antireflex.',"Amb sol prop de la tele, l'ideal és més de 800 nits (TCL C7L, Hisense U7S Pro) o córrer la cortina fina."])[lg.lvl]);
+const rs=g.seats.filter(st=>st.refl);if(rs.length&&lg.day&&L.curtain<2)h+=chk('warn',tt(`De día, desde ${rs.map(st=>g.seats.indexOf(st)+1).join(', ')} se verá el balcón reflejado en la pantalla en escenas oscuras.`,`De dia, des de ${rs.map(st=>g.seats.indexOf(st)+1).join(', ')} es veurà el balcó reflectit en la pantalla en escenes fosques.`));
+h+=`</ul><h2 style="margin:18px 0 12px">${tt('Visión','Visió')}</h2>`;
+h+=`<div class="figs"><div class="fv key"><span>${tt('TV → parte estrecha del sofá','TV → part estreta del sofà')}</span><b>${f(g.sofaDist/100)} m</b></div><div class="fv key"><span>${tt('TV → ojos en la chaise','TV → ulls a la chaise')}</span><b>${f(c0.d/100)} m</b></div><div class="fv"><span>${tt('Centro de la TV → pared del balcón','Centre de la TV → paret del balcó')}</span><b>${f(g.L-g.tvX)} cm</b></div><div class="fv"><span>${tt('Tramo de pared del salón (balcón → entrada)','Tram de paret del saló (balcó → entrada)')}</span><b>${f(g.L)} cm</b></div><div class="fv"><span>${tt('TV → cabecera lejana de la mesa','TV → capçalera llunyana de la taula')}</span><b>${f(g.seats[3].d/100)} m</b></div><div class="fv"><span>${tt('Tamaño ideal desde la chaise','Mida ideal des de la chaise')}</span><b>${Math.round(lo/5)*5}–${Math.round(hi/5)*5}"</b></div></div><ul class="chk">`;
+h+=chk(dg>=lo-3&&dg<=hi+8?'ok':'warn',`${esc(g.M.name)}: ${Math.round(dg)}" ${dg<lo-3?tt(`. Para cine a ${f(c0.d/100)} m lo inmersivo serían ${Math.round(lo)}" o más (30° de visión); para uso diario se verá bien, pero cuanto más grande, mejor`,`. Per a cine a ${f(c0.d/100)} m, l'immersiu serien ${Math.round(lo)}" o més (30° de visió); per a l'ús diari es veurà bé, però com més gran, millor`):dg>hi+8?tt(` es grande para ${f(c0.d/100)} m`,` és gran per a ${f(c0.d/100)} m`):tt(` encaja bien para ${f(c0.d/100)} m`,` encaixa bé per a ${f(c0.d/100)} m`)}.`);
+g.seats.forEach((st,i)=>{h+=chk(st.cls,`${i+1}. ${st.n}: a ${f(st.d/100)} m, ${f(st.ang)}° ${tt('de lado','de costat')}, ${tt('la tele ocupa','la tele ocupa')} ${f(st.fov)}° ${tt('de la vista','de la vista')}.${st.refl?tt(' Puede ver reflejado el balcón en la pantalla.',' Pot veure el balcó reflectit en la pantalla.'):''}`)});
+h+=chk('warn',tt('Paneles VA (TCL, Hisense) pierden contraste a partir de unos 20° de lado; los IPS de LG (QNED, Mini RGB) aguantan mejor.',"Els panells VA (TCL, Hisense) perden contrast a partir d'uns 20° de costat; els IPS de LG (QNED, Mini RGB) aguanten millor."));
+h+=chk('ok',tt(`El alzado usa automáticamente el tramo del salón: ${f(S.wall.w)} cm desde la pared del balcón. La pared completa sigue hasta la cocina: unos ${f((628-38)*g.s)} cm.`,`L'alçat usa automàticament el tram del saló: ${f(S.wall.w)} cm des de la paret del balcó. La paret completa continua fins a la cuina: uns ${f((628-38)*g.s)} cm.`));
+h+=chk('ok',tt('Medidas sacadas a escala del dibujo a partir de los 3 m TV → sofá. Arrastra la TV, el sofá y la mesa para probar.','Mesures tretes a escala del dibuix a partir dels 3 m TV → sofà. Arrossega la TV, el sofà i la taula per a provar.'));
+$('res').innerHTML=h+'</ul>'}
+function applyView(){const v=S.ui.view;$('tabWall').setAttribute('aria-selected',v==='wall');$('tabPlan').setAttribute('aria-selected',v==='plan');$('tabSite').setAttribute('aria-selected',v==='site');$('sPlan').hidden=v!=='plan';$('sSite').hidden=v!=='site';$('legW').hidden=v!=='wall';$('locks').hidden=v!=='wall';$('pOpts').hidden=v==='wall';$('zoomBar').hidden=v!=='site';$('sTime').hidden=v==='wall';$('sFloor').hidden=v!=='wall';$('resT').textContent=v==='wall'?tt('Medidas para taladrar','Mesures per a trepar'):v==='plan'?tt('Medidas en planta','Mesures en planta'):tt('Sol y vistas','Sol i vistes');}
+function setView(v){S.ui.view=v;G.pend=null;applyView();update()}
+function chk(cls,txt){return`<li><span class="mk ${cls}">${cls==='ok'?'✓':'!'}</span><span>${txt}</span></li>`}
+function floorMsg(c){const F=S.floor;if(F.st==='unk')return tt('Sin comprobar. Mientras tanto, las alturas suponen que el suelo está a nivel.','Sense comprovar. Mentrestant, les altures suposen que el terra està a nivell.');if(F.st==='ok')return tt('Suelo a nivel: puedes medir todas las alturas desde el suelo.','Terra a nivell: pots mesurar totes les altures des del terra.');if(F.src!=='sensor'&&Math.abs(F.xb-F.xa)<1)return tt('Pon los puntos A y B en sitios distintos.','Posa els punts A i B en llocs diferents.');if(!c.tilt&&F.src==='sensor')return tt('Según el sensor, el suelo está prácticamente a nivel (menos de 0,03°).','Segons el sensor, el terra està pràcticament a nivell (menys de 0,03°).');if(!c.tilt)return tt(`Diferencia de ${f(F.hb-F.ha)} cm: el suelo está prácticamente a nivel (menos de 0,03°).`,`Diferència de ${f(F.hb-F.ha)} cm: el terra està pràcticament a nivell (menys de 0,03°).`);const ad=Math.abs(c.deg),g=ad.toLocaleString('es-ES',{maximumFractionDigits:2}),r=c.s>0,mm=Math.abs(c.s)*1000,w=Math.abs(c.s)*c.M.w;return tt(`El suelo está inclinado <b>${g}°</b> (${f(mm)} mm por metro) y <b>baja hacia la ${r?'derecha':'izquierda'}</b>. A lo ancho de la tele son ${f(w)} cm de diferencia: las alturas de abajo ya lo corrigen para que la tele quede a nivel.`,`El terra està inclinat <b>${g}°</b> (${f(mm)} mm per metre) i <b>baixa cap a la ${r?'dreta':'esquerra'}</b>. A l'amplària de la tele són ${f(w)} cm de diferència: les altures de davall ja ho corregixen perquè la tele quede a nivell.`)}
+function flTxt(c){const F=S.floor;if(!c.tilt)return F.st==='unk'?tt('\nSuelo: sin comprobar (alturas suponiendo que está a nivel)','\nTerra: sense comprovar (altures suposant que està a nivell)'):tt('\nSuelo comprobado: a nivel','\nTerra comprovat: a nivell');const g=fd(c.deg),r=c.s>0;return tt(`\nSuelo inclinado ${g}°, baja hacia la ${r?'derecha':'izquierda'}. Alturas desde el suelo justo debajo de cada extremo de la placa: borde superior ${f(c.fl(c.pt,c.pL))} cm (izq.) y ${f(c.fl(c.pt,c.pR))} cm (der.); borde inferior ${f(c.fl(c.pb,c.pL))} cm (izq.) y ${f(c.fl(c.pb,c.pR))} cm (der.)`,`\nTerra inclinat ${g}°, baixa cap a la ${r?'dreta':'esquerra'}. Altures des del terra just davall de cada extrem de la placa: vora superior ${f(c.fl(c.pt,c.pL))} cm (esq.) i ${f(c.fl(c.pt,c.pR))} cm (dta.); vora inferior ${f(c.fl(c.pb,c.pL))} cm (esq.) i ${f(c.fl(c.pb,c.pR))} cm (dta.)`)}
+function results(){
+const c=calc(),M=c.M,k=S.k,t=S.tv;
+{const o=$('floorOut');if(o)o.innerHTML=floorMsg(c)}
+const pTL=c.fl(c.pt,c.pL),pTR=c.fl(c.pt,c.pR),pBL=c.fl(c.pb,c.pL),pBR=c.fl(c.pb,c.pR);
+let h=(S.floor.st==='unk'?`<div class="note" style="margin:0 0 12px">${tt('Antes de taladrar, comprueba si el suelo está a nivel (arriba). Si no lo está, la app corrige estas alturas.','Abans de trepar, comprova si el terra està a nivell (dalt). Si no ho està, l\'app corregix estes altures.')}</div>`:'')+`<div class="figs">`+(c.tilt?`<div class="fv key"><span>${tt(`Borde superior de la placa, extremo izquierdo`,`Vora superior de la placa, extrem esquerre`)}</span><b>${f(pTL)} cm</b></div><div class="fv key"><span>${tt(`Borde superior de la placa, extremo derecho`,`Vora superior de la placa, extrem dret`)}</span><b>${f(pTR)} cm</b></div><div class="fv key"><span>${tt(`Borde inferior de la placa, extremo izquierdo`,`Vora inferior de la placa, extrem esquerre`)}</span><b>${f(pBL)} cm</b></div><div class="fv key"><span>${tt(`Borde inferior de la placa, extremo derecho`,`Vora inferior de la placa, extrem dret`)}</span><b>${f(pBR)} cm</b></div>`:`<div class="fv key"><span>${tt(`Borde superior de la placa`,`Vora superior de la placa`)}</span><b>${f(c.pt)} cm</b></div><div class="fv key"><span>${tt(`Borde inferior de la placa`,`Vora inferior de la placa`)}</span><b>${f(c.pb)} cm</b></div>`)+`<div class="fv"><span>${tt(`Centro de la placa (desde la izquierda)`,`Centre de la placa (des de l'esquerra)`)}</span><b>${f(S.plate.x)} cm</b></div><div class="fv"><span>${tt(`Distancia D (raíl superior → borde inferior TV)`,`Distància D (rail superior → vora inferior TV)`)}</span><b>${f(c.D)} cm</b></div><div class="fv key"><span>${tt(`Pared izquierda → borde izquierdo de la tele`,`Paret esquerra → vora esquerra de la tele`)}</span><b>${f(c.tvL)} cm</b></div><div class="fv"><span>${tt(`Borde derecho de la tele → pared derecha`,`Vora dreta de la tele → paret dreta`)}</span><b>${f(S.wall.w-c.tvR)} cm</b></div><div class="fv"><span>${tt(`Pared izquierda → borde izquierdo de la placa`,`Paret esquerra → vora esquerra de la placa`)}</span><b>${f(c.pL)} cm</b></div>${S.furn.show?`<div class="fv"><span>${tt(`Hueco mueble → borde inferior de la tele`,`Buit moble → vora inferior de la tele`)}</span><b>${f(c.tvB-S.furn.h)} cm</b></div>`:''}<div class="fv"><span>${tt(`Centro de la pantalla`,`Centre de la pantalla`)}</span><b>${f(c.tvC)} cm</b></div><div class="fv"><span>${tt(`Borde superior de la tele`,`Vora superior de la tele`)}</span><b>${f(c.tvT)} cm</b></div></div><ul class="chk">`+(c.tilt?chk('warn',tt(`Suelo inclinado ${fd(c.deg)}°: no midas la misma altura en los dos extremos. Usa la cifra de cada lado, medida desde el suelo justo debajo. Truco: marca un extremo, traza el otro con el nivel y comprueba que coincide con la cifra.`,`Terra inclinat ${fd(c.deg)}°: no mesures la mateixa altura en els dos extrems. Usa la xifra de cada costat, mesurada des del terra just davall. Truc: marca un extrem, traça l'altre amb el nivell i comprova que coincidix amb la xifra.`)):S.floor.st==='ok'?chk('ok',tt('Suelo comprobado: está a nivel.','Terra comprovat: està a nivell.')):chk('warn',tt('Suelo sin comprobar: hazlo antes de taladrar.','Terra sense comprovar: fes-ho abans de trepar.')))+chk(S.k.est?'warn':'ok',tt(`Soporte: ${esc(k.name)}${k.est?' (medidas de placa y brazos estimadas)':''}.`,`Suport: ${esc(k.name)}${k.est?' (mesures de placa i braços estimades)':''}.`));
+if(c.pbMin>c.pbMax)h+=chk('bad',tt(`El VESA de ${f(M.vw)}×${f(M.vh)} no cabe en los brazos de ${f(k.arm)} cm.`,`El VESA de ${f(M.vw)}×${f(M.vh)} no cap en els braços de ${f(k.arm)} cm.`));
+else h+=c.armsOK?chk('ok',tt(`Los agujeros VESA (a ${f(c.vB)} y ${f(c.vT)} cm) caen en los brazos. Margen para el borde inferior de la placa: ${f(c.pbMin)} a ${f(c.pbMax)} cm.`,`Els forats VESA (a ${f(c.vB)} i ${f(c.vT)} cm) cauen en els braços. Marge per a la vora inferior de la placa: de ${f(c.pbMin)} a ${f(c.pbMax)} cm.`)):chk('bad',tt(`Los brazos no llegan a los agujeros VESA. Pon el borde inferior de la placa entre ${f(c.pbMin)} y ${f(c.pbMax)} cm.`,`Els braços no arriben als forats VESA. Posa la vora inferior de la placa entre ${f(c.pbMin)} i ${f(c.pbMax)} cm.`));
+if(M.vbEst)h+=chk('warn',tt(`Altura de los agujeros VESA estimada (centrados). Mídela en el manual de la ${esc(M.name)} antes de taladrar.`,`Altura dels forats VESA estimada (centrats). Mesura-la en el manual de la ${esc(M.name)} abans de trepar.`));if(!c.vhOK||!c.vwOK)h+=chk('bad',tt(`VESA ${f(M.vw)}×${f(M.vh)} fuera del rango del soporte (${f(k.vwMin)}–${f(k.vwMax)} × ${f(k.vhMin)}–${f(k.vhMax)} cm).`,`VESA ${f(M.vw)}×${f(M.vh)} fora del rang del suport (${f(k.vwMin)}–${f(k.vwMax)} × ${f(k.vhMin)}–${f(k.vhMax)} cm).`));
+h+=c.hOK?chk('ok',tt(`Los brazos quedan sobre la placa (la tele puede desplazarse hasta ${f(Math.max(0,c.dxMax))} cm a cada lado del centro de la placa).`,`Els braços queden sobre la placa (la tele es pot desplaçar fins a ${f(Math.max(0,c.dxMax))} cm a cada costat del centre de la placa).`)):chk('bad',tt(`Un brazo se sale de la placa: acerca el centro de la placa al de la tele (máx. ${f(Math.max(0,c.dxMax))} cm de diferencia).`,`Un braç ix de la placa: acosta el centre de la placa al de la tele (màx. ${f(Math.max(0,c.dxMax))} cm de diferència).`));
+S.obs.forEach((o,i)=>{const s=c.obs[i],n=esc(o.name);h+=s.hit?chk('bad',tt(`${n}: choca con la placa.`,`${n}: xoca amb la placa.`)):chk('ok',`${n}: ${s.inPlate?tt('queda en el hueco entre raíles','queda en el buit entre rails'):'no toca la placa'}.`);
+if(t.show){h+=s.hidden?chk('ok',tt(`${n}: oculto detrás de la tele.`,`${n}: amagat darrere de la tele.`)):chk('warn',tt(`${n}: se verá, no queda tapado por la tele.`,`${n}: es veurà, no queda tapat per la tele.`));if(s.arm)h+=chk('warn',tt(`${n}: un brazo pasa por delante. Vigila las clavijas.`,`${n}: un braç passa per davant. Vigila les clavilles.`))}});
+h+=S.view.plug>k.depth?chk('bad',tt(`Las clavijas sobresalen ${f(S.view.plug)} cm y la tele queda a ${f(k.depth)} cm de la pared: usa clavijas planas o en ángulo.`,`Les clavilles sobreixen ${f(S.view.plug)} cm i la tele queda a ${f(k.depth)} cm de la paret: usa clavilles planes o en angle.`)):chk('ok',tt(`Las clavijas (${f(S.view.plug)} cm) caben detrás de la tele (${f(k.depth)} cm).`,`Les clavilles (${f(S.view.plug)} cm) caben darrere de la tele (${f(k.depth)} cm).`));
+if(S.furn.show){const g=c.tvB-S.furn.h,fl=S.furn.x-S.furn.w/2,fr=S.furn.x+S.furn.w/2;h+=g<0?chk('bad',tt(`La tele baja por debajo de la parte superior del mueble (${f(-g)} cm).`,`La tele baixa per davall de la part superior del moble (${f(-g)} cm).`)):g<10?chk('warn',tt(`Solo quedan ${f(g)} cm entre el mueble y la tele: poco sitio para una barra de sonido.`,`Només queden ${f(g)} cm entre el moble i la tele: poc espai per a una barra de so.`)):chk('ok',tt(`Quedan ${f(g)} cm entre el mueble y la tele.`,`Queden ${f(g)} cm entre el moble i la tele.`));h+=Math.abs(S.furn.x-S.tv.x)<0.5?chk('ok',tt('La tele está centrada sobre el mueble.','La tele està centrada sobre el moble.')):chk('warn',tt(`La tele está ${f(Math.abs(S.tv.x-S.furn.x))} cm descentrada respecto al mueble (mueble de ${f(fl)} a ${f(fr)} cm desde la pared izquierda).`,`La tele està ${f(Math.abs(S.tv.x-S.furn.x))} cm descentrada respecte al moble (moble de ${f(fl)} a ${f(fr)} cm des de la paret esquerra).`))}
+h+=!(M.kg>0)?chk('warn',tt('Falta el peso de la tele: ponlo en «Medidas del modelo seleccionado».','Falta el pes de la tele: posa-ho en «Mesures del model seleccionat».')):M.kg<=k.kg?chk('ok',tt(`Peso: ${f(M.kg)} kg de ${f(k.kg)} kg que admite el soporte.`,`Pes: ${f(M.kg)} kg dels ${f(k.kg)} kg que admet el suport.`)):chk('bad',tt(`La tele pesa ${f(M.kg)} kg y el soporte admite ${f(k.kg)} kg.`,`La tele pesa ${f(M.kg)} kg i el suport admet ${f(k.kg)} kg.`));
+const a=Math.abs(c.ang);h+=chk(a<=10?'ok':a<=15?'warn':'bad',tt(`Mirada desde el sofá: ${f(c.ang)}° ${c.ang>=0?'hacia arriba':'hacia abajo'} al centro de la pantalla (cómodo hasta unos 10°). Con los ojos a ${f(S.view.eye)} cm, el borde inferior ideal estaría a ${f(S.view.eye-M.h/2)} cm.`,`Mirada des del sofà: ${f(c.ang)}° ${c.ang>=0?'cap amunt':'cap avall'} al centre de la pantalla (còmode fins a uns 10°). Amb els ulls a ${f(S.view.eye)} cm, la vora inferior ideal estaria a ${f(S.view.eye-M.h/2)} cm.`));
+h+=chk(c.fov>=28&&c.fov<=42?'ok':'warn',tt(`La tele ocupa ${f(c.fov)}° de tu campo de visión a ${f(S.view.dist)} m (recomendado 30–40°).`,`La tele ocupa ${f(c.fov)}° del teu camp de visió a ${f(S.view.dist)} m (recomanat 30–40°).`));
+h+='</ul>'+(note?`<div class="note">${esc(note)}</div>`:'');
+$('res').innerHTML=h}
+function num(l,p,est,u='cm',st='0.5'){return`<label class="f"><span>${l}${est?' <i>est.</i>':''}</span><span class="in"><input type="number" inputmode="decimal" step="${st}" id="i_${p.replace(/\./g,'_')}" data-p="${p}" value="${getP(p)}">${u?`<b>${u}</b>`:''}</span></label>`}
+const SENS_OK=typeof window.DeviceOrientationEvent!=='undefined';
+function floorForm(){const F=S.floor,sn=G.sens||{step:0},fx=v=>(Math.round(v*100)/100).toLocaleString('es-ES',{maximumFractionDigits:2});$('sFloor').className='flcard'+(F.st==='unk'?' unk':'');
+let h=`<h2>${tt('Antes de taladrar: ¿el suelo está a nivel?','Abans de trepar: el terra està a nivell?')}</h2><p class="small" style="margin-top:0">${tt('Todas las alturas se miden desde el suelo. Si el suelo está inclinado y mides lo mismo a los dos lados, la tele quedará igual de torcida que él. Compruébalo con el sensor del móvil, con un nivel de burbuja sobre un listón largo o con un nivel láser.','Totes les altures es mesuren des del terra. Si el terra està inclinat i mesures el mateix als dos costats, la tele quedarà igual de torta que ell. Comprova-ho amb el sensor del mòbil, amb un nivell de bombolla damunt d\'un llistó llarg o amb un nivell làser.')}</p><div class="zb" style="margin-top:10px"><button class="btn${F.st==='ok'?' on':''}" data-act="floor" data-m="ok" id="bFlOk" aria-pressed="${F.st==='ok'}">${tt('Sí, está a nivel','Sí, està a nivell')}</button><button class="btn${F.st==='tilt'?' on':''}" data-act="floor" data-m="tilt" id="bFlTilt" aria-pressed="${F.st==='tilt'}">${tt('No, está inclinado','No, està inclinat')}</button></div>`;
+if(SENS_OK){if(!sn.step)h+=`<div class="row"><button class="btn pri" data-act="sens" id="bSens">${tt('Medir con el sensor del móvil','Mesurar amb el sensor del mòbil')}</button></div>`;
+else{h+=`<div class="sens" role="group" aria-label="${tt('Medición con el sensor','Mesurament amb el sensor')}"><p><b>${sn.step===1?tt('Paso 1 de 2.','Pas 1 de 2.'):tt('Paso 2 de 2.','Pas 2 de 2.')}</b> ${sn.step===1?tt('Apoya el móvil en el suelo, plano y pegado al rodapié de esta pared, con la parte de arriba del móvil hacia la derecha. Pulsa «Medir» y suéltalo: mide durante 2 segundos.','Posa el mòbil en el terra, pla i arrimat al sòcol d\'esta paret, amb la part de dalt del mòbil cap a la dreta. Prem «Mesurar» i solta\'l: mesura durant 2 segons.'):tt('Ahora gíralo media vuelta en el mismo sitio, con la parte de arriba hacia la izquierda, y vuelve a pulsar «Medir». Así se anula el error propio del sensor.','Ara gira\'l mitja volta en el mateix lloc, amb la part de dalt cap a l\'esquerra, i torna a prémer «Mesurar». Així s\'anul·la l\'error propi del sensor.')}</p><p class="small" id="sensLive" aria-live="off">${sn.live?'':tt('Esperando al sensor…','Esperant el sensor…')}</p>${sn.msg?`<p class="small" style="color:var(--warn)" role="alert">${esc(sn.msg)}</p>`:''}<div class="row"><button class="btn pri" data-act="sensGo" id="bSensGo"${sn.busy?' disabled':''}>${sn.busy?tt('Midiendo… no lo toques','Mesurant… no el toques'):tt('Medir','Mesurar')}</button><button class="btn" data-act="sensX" id="bSensX">${tt('Cancelar','Cancel·lar')}</button></div></div>`}}
+if(sn.res)h+=`<p class="small" role="status">${esc(sn.res)}</p>`;
+if(F.st==='tilt'){if(F.src==='sensor')h+=`<p class="small">${tt(`Inclinación medida con el sensor del móvil: ${fx(Math.abs(F.deg))}°. Si prefieres medirla con cinta y nivel:`,`Inclinació mesurada amb el sensor del mòbil: ${fx(Math.abs(F.deg))}°. Si preferixes mesurar-la amb cinta i nivell:`)}</p><div class="row" style="margin-top:6px"><button class="btn" data-act="tape" id="bTape">${tt('Medir con cinta y nivel','Mesurar amb cinta i nivell')}</button></div>`;
+else h+=`<p class="small">${tt('Traza en la pared una línea horizontal con el nivel o el láser. Después mide desde el suelo hasta esa línea en dos puntos lo más separados posible (A a la izquierda y B a la derecha).','Traça en la paret una línia horitzontal amb el nivell o el làser. Després mesura des del terra fins a eixa línia en dos punts tan separats com siga possible (A a l\'esquerra i B a la dreta).')}</p><div class="fields" style="margin-top:10px">${num(tt('Punto A: desde la pared izquierda','Punt A: des de la paret esquerra'),'floor.xa','','cm','1')}${num(tt('Punto A: del suelo a la línea','Punt A: del terra a la línia'),'floor.ha','','cm','0.1')}${num(tt('Punto B: desde la pared izquierda','Punt B: des de la paret esquerra'),'floor.xb','','cm','1')}${num(tt('Punto B: del suelo a la línea','Punt B: del terra a la línia'),'floor.hb','','cm','0.1')}</div>`}
+$('sFloor').innerHTML=h+`<div class="flout" id="floorOut" role="status"></div>`;const o=$('floorOut');if(o)o.innerHTML=floorMsg(calc())}
+function sensStop(){if(G.sensH){window.removeEventListener('deviceorientation',G.sensH);G.sensH=null}}
+function sensListen(){if(G.sensH)return;G.sensH=e=>{if(e.beta==null)return;const sn=G.sens;if(!sn)return;sn.live={b:e.beta,g:e.gamma||0};if(sn.buf)sn.buf.push([e.beta,e.gamma||0]);const el=$('sensLive');if(el)el.textContent=tt(`Lectura del sensor: ${f(e.beta)}° a lo largo · ${f(e.gamma||0)}° de lado`,`Lectura del sensor: ${f(e.beta)}° al llarg · ${f(e.gamma||0)}° de costat`)};window.addEventListener('deviceorientation',G.sensH)}
+async function sensStart(){G.sens={step:1};const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function'){let r='denied';try{r=await D.requestPermission()}catch(e){}if(r!=='granted'){G.sens=null;G.sensRes=null;floorRes(tt('No hay permiso para usar el sensor de movimiento. Puedes darlo en los ajustes del navegador o medir con cinta y nivel.','No hi ha permís per a usar el sensor de moviment. Pots donar-lo en els ajustos del navegador o mesurar amb cinta i nivell.'));return}}
+sensListen();floorForm();setTimeout(()=>{if(G.sens&&!G.sens.live){sensStop();G.sens=null;floorRes(tt('Este dispositivo o navegador no da datos del sensor de inclinación (pasa en ordenadores y en algunas vistas previas). Ábrelo en el móvil o mide con cinta y nivel.','Este dispositiu o navegador no dona dades del sensor d\'inclinació (passa en ordinadors i en algunes vistes prèvies). Obri-ho en el mòbil o mesura amb cinta i nivell.'))}},1500)}
+function floorRes(t){G.sens={step:0,res:t};floorForm()}
+function sensGo(){const sn=G.sens;if(!sn||sn.busy)return;sn.busy=true;sn.msg='';floorForm();setTimeout(()=>{sn.buf=[]},900);setTimeout(()=>{const b=sn.buf||[];sn.buf=null;sn.busy=false;if(G.sens!==sn)return;
+if(b.length<5){sn.msg=tt('No llegan datos del sensor. Vuelve a intentarlo.','No arriben dades del sensor. Torna a intentar-ho.');return floorForm()}
+const mb=b.reduce((a,v)=>a+v[0],0)/b.length,mg=b.reduce((a,v)=>a+v[1],0)/b.length,sp=Math.max(...b.map(v=>v[0]))-Math.min(...b.map(v=>v[0]));
+if(Math.abs(mb)>8||Math.abs(mg)>8){sn.msg=tt('El móvil no está plano: apóyalo boca arriba directamente en el suelo (sin funda abultada) y repite.','El mòbil no està pla: posa\'l bocamunt directament en el terra (sense funda voluminosa) i repetix.');return floorForm()}
+if(sp>0.6){sn.msg=tt('El móvil se ha movido mientras medía. Suéltalo y repite.','El mòbil s\'ha mogut mentre mesurava. Solta\'l i repetix.');return floorForm()}
+if(sn.step===1){sn.m1=mb;sn.step=2;return floorForm()}
+const th=(sn.m1-mb)/2,deg=Math.round(-th*100)/100,bias=(sn.m1+mb)/2;sensStop();const F=S.floor;
+const res=Math.abs(deg)<0.1?tt(`El sensor marca menos de 0,1°: el suelo está a nivel (el sensor da unas décimas de grado de precisión).`,`El sensor marca menys de 0,1°: el terra està a nivell (el sensor dona unes dècimes de grau de precisió).`):tt(`Medido con el sensor: el suelo baja ${String(Math.abs(deg)).replace('.',',')}° hacia la ${deg>0?'derecha':'izquierda'}. Error propio del móvil anulado: ${f(bias)}°.`,`Mesurat amb el sensor: el terra baixa ${String(Math.abs(deg)).replace('.',',')}° cap a la ${deg>0?'dreta':'esquerra'}. Error propi del mòbil anul·lat: ${f(bias)}°.`);
+if(Math.abs(deg)<0.1){F.st='ok'}else{F.st='tilt';F.src='sensor';F.deg=deg}G.sens={step:0,res};floorForm();update()},2900)}
+function forms(){
+const t=S.tv;
+floorForm();
+{const st=S.site,md=S.ui.smode||'draw';$('sSite').innerHTML=`<h2>${tt(`Edificios del entorno`,`Edificis de l'entorn`)}</h2><p class="small" style="margin-top:0">${tt(`Dibuja la fachada de cada edificio con dos clics (inicio y fin) y ponle su altura sobre la calle. Los rayos de sol desde tus balcones salen en amarillo si llegan y en rojo si un edificio los tapa. Rueda del ratón o + / − para el zoom; en el móvil, pellizca con dos dedos para el zoom y arrastra con un dedo para moverte (un toque sin arrastrar marca el punto).`,`Dibuixa la façana de cada edifici amb dos clics (inici i final) i posa-li l'altura sobre el carrer. Els raigs de sol des dels teus balcons ixen en groc si arriben i en roig si un edifici els tapa. Roda del ratolí o + / − per al zoom; al mòbil, pessiga amb dos dits per al zoom i arrossega amb un dit per a moure't (un toc sense arrossegar marca el punt).`)}</p><div class="zb"><button class="btn${md==='draw'?' on':''}" data-act="smode" data-m="draw" id="mDraw">${tt(`Dibujar fachada`,`Dibuixar façana`)}</button><button class="btn${md==='pan'?' on':''}" data-act="smode" data-m="pan" id="mPan">${tt(`Mover vista y puntos`,`Moure la vista i els punts`)}</button><button class="btn${md==='map'?' on':''}" data-act="smode" data-m="map" id="mMap">${tt(`Mover mapa`,`Moure el mapa`)}</button></div>
+<div class="fields" style="margin-top:12px">${num(tt('Altura de las fachadas nuevas',`Altura de les façanes noves`),'site.defH',false,'cm','50')}</div>
+${st.segs.length?st.segs.map((sg,i)=>`<div class="ob" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px"><span style="align-self:center;font-weight:600">${tt(`Fachada`,`Façana`)} ${i+1} · ${f(Math.hypot(sg.b[0]-sg.a[0],sg.b[1]-sg.a[1])/100)} m</span>${num(tt('Altura',`Altura`),'site.segs.'+i+'.h',false,'cm','50')}<button class="btn x" data-act="delseg" data-i="${i}" aria-label="${tt(`Quitar fachada`,`Llevar la façana`)}" style="align-self:end">×</button></div>`).join(''):`<p class="small">${tt('Aún no hay fachadas dibujadas: mientras tanto se usan los valores simples de "Planta → Luz natural".',"Encara no hi ha façanes dibuixades: mentrestant s'usen els valors simples de \"Planta → Llum natural\".")}</p>`}
+<h2 style="margin-top:18px">${tt(`Mapa de fondo (opcional)`,`Mapa de fons (opcional)`)}</h2><label class="f"><span>${tt(`Captura del mapa con el norte arriba`,`Captura del mapa amb el nord amunt`)}</span><input type="file" accept="image/*" id="siteImg"></label>${st.img?`<div class="fields" style="margin-top:10px">${num(tt('Ancho que abarca el mapa',`Amplària que abasta el mapa`),'site.iw',false,'cm','100')}${num(tt('Giro fino',`Gir fi`),'site.ir',false,'°','0.5')}${num(tt('Opacidad',`Opacitat`),'site.io',false,'','0.05')}</div><div class="row"><button class="btn" data-act="delimg" id="bDelImg">${tt(`Quitar mapa`,`Llevar el mapa`)}</button></div><p class="small">${tt(`Usa "Mover mapa" para encajar tu casa sobre el dibujo y ajusta el ancho hasta que las calles coincidan.`,`Usa "Moure el mapa" per a encaixar la teua casa sobre el dibuix i ajusta l'amplària fins que els carrers coincidisquen.`)}</p>`:''}`}
+$('sTime').innerHTML=`<h2>${tt('Fecha y hora','Data i hora')}</h2><div class="fields"><label class="f"><span>${tt('Día','Dia')}</span><input type="date" id="i_light_date" data-p="light.date" value="${S.light.date}"></label><label class="f" style="grid-column:1/-1"><span>Hora: <b id="hourLbl"></b></span><input type="range" min="6" max="22" step="0.25" id="i_light_hour" data-p="light.hour" value="${S.light.hour}"></label></div><div class="row"><button class="btn" data-act="anim" id="bAnim">${G.anim?tt('Parar','Parar'):tt('Animar el día','Animar el dia')}</button><button class="btn" data-act="d21" data-d="12-21">21 ${tt('dic','des')}</button><button class="btn" data-act="d21" data-d="03-21">21 ${tt('mar','març')}</button><button class="btn" data-act="d21" data-d="06-21">21 ${tt('jun','juny')}</button></div>`;
+$('sPlan').innerHTML=`<h2>Planta</h2><div class="fields">${num(tt('Distancia TV → parte estrecha del sofá',`Distància TV → part estreta del sofà`),'plan.ref','', 'cm','1')}${num(tt('Ojos por delante del respaldo',`Ulls per davant del respatler`),'plan.eye','', 'cm','1')}${num(tt('Chaise: ancho',`Chaise: amplària`),'plan.cw','', 'cm','1')}${num(tt('Chaise: fondo',`Chaise: fondària`),'plan.cd','', 'cm','1')}${num(tt('Resto del sofá: largo',`Resta del sofà: llargària`),'plan.ml','', 'cm','1')}${num(tt('Resto del sofá: fondo',`Resta del sofà: fondària`),'plan.md',true,'cm','1')}</div><div class="row"><button class="btn" data-act="resetplan" id="bRP">${tt(`Recolocar muebles y puntos`,`Recol·locar mobles i punts`)}</button></div><h2 style="margin-top:20px">${tt(`Luz natural`,`Llum natural`)}</h2><div class="fields"><label class="f"><span>${tt('Los balcones miran al','Els balcons miren al')}</span><select id="i_light_az" data-p="light.az" data-num>${(DIRS.some(d=>d[1]===S.light.az)?DIRS:DIRS.concat([[`${DIRS.reduce((a,b)=>Math.abs(((S.light.az-b[1]+540)%360)-180)<Math.abs(((S.light.az-a[1]+540)%360)-180)?b:a)[0]}, ${S.light.az}° ${tt('(tu casa)','(la teua casa)')}`,S.light.az]]).sort((a,b)=>a[1]-b[1])).map(([n,a])=>`<option value="${a}"${a===S.light.az?' selected':''}>${n}</option>`).join('')}</select></label><label class="f"><span>${tt('Cortinas','Cortines')}</span><select id="i_light_curtain" data-p="light.curtain" data-num><option value="0"${S.light.curtain===0?' selected':''}>${tt('Abiertas','Obertes')}</option><option value="1"${S.light.curtain===1?' selected':''}>${tt('Visillo','Cortina fina')}</option><option value="2"${S.light.curtain===2?' selected':''}>${tt('Opacas cerradas','Opaques tancades')}</option></select></label>${num(tt('Alto de los balcones',`Alçària dels balcons`),'light.winH',true,'cm','1')}${num(tt('Suelo del piso sobre la calle',`Terra del pis sobre el carrer`),'light.floor',false,'cm','10')}${num(tt('Distancia a los edificios de enfrente',`Distància als edificis d'enfront`),'light.od',true,'cm','50')}${num(tt('Altura de los edificios de enfrente',`Altura dels edificis d'enfront`),'light.oh',true,'cm','50')}${num(tt('Izquierda (mirando desde el balcón): distancia al edificio que sobresale',`Esquerra (mirant des del balcó): distància a l'edifici que sobreix`),'light.ld',false,'cm','50')}${num(tt('Izquierda: altura de ese edificio (0 = no hay)',`Esquerra: altura d'eixe edifici (0 = no n'hi ha)`),'light.lh',false,'cm','50')}${num(tt('Derecha: distancia al edificio que sobresale',`Dreta: distància a l'edifici que sobreix`),'light.rd',false,'cm','50')}${num(tt('Derecha: altura de ese edificio (0 = no hay)',`Dreta: altura d'eixe edifici (0 = no n'hi ha)`),'light.rh',false,'cm','50')}${num(tt('Latitud',`Latitud`),'light.lat',false,'°','0.0001')}${num(tt('Longitud',`Longitud`),'light.lon',false,'°','0.0001')}</div>
+<p class="small">${tt(`Planta a escala desde tu plano: salón, comedor, entrada y cocina son un único espacio abierto (las zonas van con línea discontinua). "Izquierda" en el alzado es la pared del balcón, mirando la tele desde el sofá; a la derecha la pared sigue hacia la entrada y la cocina.`,`Planta a escala des del teu plànol: saló, menjador, entrada i cuina són un únic espai obert (les zones van amb línia discontínua). "Esquerra" en l'alçat és la paret del balcó, mirant la tele des del sofà; a la dreta la paret continua cap a l'entrada i la cuina.`)}</p>`;
+$('sTv').innerHTML=`<h2>${tt('Televisores','Televisors')}</h2><label class="sw"><input type="checkbox" id="tvShow" data-act="show" ${t.show?'checked':''}> ${tt('Mostrar la tele en la pared','Mostrar la tele en la paret')}</label><div id="pick" class="pick">${pickHTML()}</div><h3 class="pkh">${tt('Tus teles','Les teues teles')}</h3><div class="mods">${S.models.map((m,i)=>`<div class="mod${i===t.active?' on':''}"><input type="radio" name="act" id="act${i}" data-act="active" data-i="${i}" ${i===t.active?'checked':''} aria-label="Usar ${esc(m.name)}"><label for="act${i}"><span class="nm">${esc(m.name)}</span><br><span class="sp">${f(m.w)}×${f(m.h)} cm · VESA ${f(m.vw*10)}×${f(m.vh*10)}</span></label><label class="g">${i===t.active?'':`<input type="checkbox" data-act="ghost" data-i="${i}" ${m.ghost?'checked':''}> ${tt('contorno','contorn')}`}</label><button class="btn x" data-act="delm" data-i="${i}" aria-label="${tt(`Quitar modelo`,`Llevar el model`)}">×</button></div>`).join('')}</div>
+<div class="fields">${num(tt('Borde inferior de la pantalla',`Vora inferior de la pantalla`),'tv.b')}${num(tt('Centro de la tele (desde la izquierda)',`Centre de la tele (des de l'esquerra)`),'tv.x')}</div>
+<div class="row"><button class="btn" data-act="center" id="bCenter">${tt(`Centrar sobre los obstáculos`,`Centrar sobre els obstacles`)}</button><button class="btn" data-act="addm" id="bAddM">${tt(`Añadir modelo`,`Afegir un model`)}</button></div>
+<details><summary>${tt(`Medidas del modelo seleccionado`,`Mesures del model seleccionat`)}</summary><div class="fields" style="margin-top:10px"><label class="f" style="grid-column:1/-1"><span>${tt('Nombre','Nom')}</span><input type="text" id="i_m_name" data-p="m.name" value="${esc(S.models[t.active].name)}"></label>${num(tt('Ancho',`Amplària`),'m.w')}${num(tt('Alto',`Alçària`),'m.h')}${num(tt('VESA ancho',`VESA amplària`),'m.vw')}${num(tt('VESA alto',`VESA alçària`),'m.vh')}${num(tt('Agujeros inferiores desde el borde inferior',`Forats inferiors des de la vora inferior`),'m.vb',true)}${num(tt('Peso',`Pes`),'m.kg',false,'kg')}</div>${S.models[t.active].src==='icecat'?`<p class="small">${tt('Medidas de Open Icecat.','Mesures d\'Open Icecat.')}${S.models[t.active].vbEst?' '+tt('Los agujeros VESA están puestos centrados: mide en el manual a qué altura quedan y corrígelo.','Els forats VESA estan posats centrats: mesura en el manual a quina altura queden i corregix-ho.'):''}</p>`:''}</details>`;
+const K=S.k;$('sMount').innerHTML=`<h2>${tt('Soporte','Suport')}</h2><label class="f"><span>${tt('Modelo de soporte','Model de suport')}</span><select id="selMount" data-act="mount">${S.mounts.map((m,i)=>`<option value="${i}"${i===S.mi?' selected':''}>${esc(m.name)} · ${f(m.depth)} ${tt('cm de la pared','cm de la paret')}</option>`).join('')}</select></label>${K.est?`<p class="note">${tt('Placa y brazos de este soporte con medidas estimadas. Cópialas del plano del fabricante en "Medidas del soporte".',"Placa i braços d'este suport amb mesures estimades. Copia-les del plànol del fabricant en \"Mesures del suport\".")}</p>`:''}<div class="row"><button class="btn" data-act="addk" id="bAddK">${tt(`Añadir soporte`,`Afegir un suport`)}</button><button class="btn" data-act="delk" id="bDelK">${tt(`Quitar este soporte`,`Llevar este suport`)}</button></div><div class="fields" style="margin-top:12px">${num(tt('Borde inferior de la placa',`Vora inferior de la placa`),'plate.b')}${num(tt('Centro de la placa (desde la izquierda)',`Centre de la placa (des de l'esquerra)`),'plate.x')}</div><div class="row"><button class="btn pri" data-act="auto" id="bAuto">${tt(`Colocar la placa automáticamente`,`Col·locar la placa automàticament`)}</button></div>
+<details${K.est?' open':''}><summary>${tt('Medidas del soporte','Mesures del suport')} (${esc(K.name)})</summary><div class="fields" style="margin-top:10px"><label class="f" style="grid-column:1/-1"><span>${tt('Nombre','Nom')}</span><input type="text" id="i_k_name" data-p="k.name" value="${esc(K.name)}"></label>${num(tt('Ancho de la placa',`Amplària de la placa`),'k.pw',K.est)}${num(tt('Alto de la placa',`Alçària de la placa`),'k.ph',K.est)}${num(tt('Grosor de cada raíl',`Grossària de cada rail`),'k.rail',true)}${num(tt('Pieza lateral (0 si no hay)',`Peça lateral (0 si no n'hi ha)`),'k.ew',true)}${num(tt('Pieza central (0 si no hay)',`Peça central (0 si no n'hi ha)`),'k.cw',true)}${num(tt('Largo de los brazos',`Llargària dels braços`),'k.arm',K.est)}${num(tt('Brazo por encima de la placa',`Braç per damunt de la placa`),'k.above',true)}${num(tt('VESA alto mínimo',`VESA alçària mínima`),'k.vhMin')}${num(tt('VESA alto máximo',`VESA alçària màxima`),'k.vhMax')}${num(tt('VESA ancho mínimo',`VESA amplària mínima`),'k.vwMin')}${num(tt('VESA ancho máximo',`VESA amplària màxima`),'k.vwMax')}${num(tt('Separación de la pared',`Separació de la paret`),'k.depth','', 'cm','0.1')}${num(tt('Peso máximo',`Pes màxim`),'k.kg',false,'kg','1')}</div></details>`;
+$('sObs').innerHTML=`<h2>${tt('Enchufes y obstáculos','Endolls i obstacles')}</h2>${S.obs.map((o,i)=>`<div class="ob"><label class="f"><span>${tt('Nombre','Nom')}</span><input type="text" id="o${i}n" data-p="obs.${i}.name" value="${esc(o.name)}"></label><label class="f"><span>${tt('Tipo','Tipus')}</span><select id="o${i}t" data-p="obs.${i}.t"><option value="plug"${o.t==='plug'?' selected':''}>${tt('Enchufes','Endolls')}</option><option value="hole"${o.t==='hole'?' selected':''}>${tt('Paso de cables','Pas de cables')}</option><option value="box"${o.t==='box'?' selected':''}>${tt('Otro','Altre')}</option></select></label><button class="btn x" data-act="delo" data-i="${i}" aria-label="${tt(`Quitar obstáculo`,`Llevar l'obstacle`)}" style="align-self:end">×</button><div class="fields">${num(tt('Centro (desde la izquierda)',`Centre (des de l'esquerra)`),'obs.'+i+'.x')}${num(tt('Altura del centro',`Altura del centre`),'obs.'+i+'.y')}${num(tt('Ancho',`Amplària`),'obs.'+i+'.w')}${num(tt('Alto',`Alçària`),'obs.'+i+'.h')}</div></div>`).join('')}<div class="row"><button class="btn" data-act="addo" id="bAddO">${tt(`Añadir obstáculo`,`Afegir un obstacle`)}</button></div>`;
+$('sView').innerHTML=`<h2>${tt('Mueble','Moble')}</h2><label class="sw"><input type="checkbox" id="furnShow" data-act="furn" ${S.furn.show?'checked':''}> ${tt('Mostrar el mueble','Mostrar el moble')}</label><div class="fields">${num(tt('Ancho',`Amplària`),'furn.w','', 'cm','1')}${num(tt('Alto',`Alçària`),'furn.h','', 'cm','1')}${num(tt('Centro (desde la izquierda)',`Centre (des de l'esquerra)`),'furn.x')}</div><div class="row"><button class="btn" data-act="tvfurn" id="bTvFurn">${tt(`Centrar la tele sobre el mueble`,`Centrar la tele sobre el moble`)}</button></div><h2 style="margin-top:20px">${tt(`Pared y sofá`,`Paret i sofà`)}</h2><div class="fields"><label class="f"><span>${tt('Ancho de la pared (calculado desde la planta)','Amplària de la paret (calculada des de la planta)')}</span><span class="in"><input type="number" id="i_wall_w" data-p="wall.w" value="${S.wall.w}" disabled><b>cm</b></span></label>${num(tt('Alto de la pared',`Alçària de la paret`),'wall.h','', 'cm','1')}${num(tt('Altura de los ojos sentado',`Altura dels ulls assegut`),'view.eye')}${num(tt('Distancia sofá-tele',`Distància sofà-tele`),'view.dist','', 'm','0.1')}${num(tt('Lo que sobresale una clavija',`El que sobreix una clavilla`),'view.plug','', 'cm','0.1')}</div>`}
+function sync(){for(const el of document.querySelectorAll('[data-p]')){if(el===document.activeElement)continue;const v=getP(el.dataset.p);if(String(el.value)!==String(v))el.value=v}}
+const RES=()=>S.ui.view==='wall'?results():planRes();
+function update(){draw();RES();sync();save()}
+function autoPlate(){const c=calc(),t=S.tv;note='';if(c.pbMin>c.pbMax){note=tt('Este VESA no cabe en los brazos del soporte.','Este VESA no cap en els braços del suport.');return update()}
+let best=null;const mid=(c.pbMin+c.pbMax)/2,dm=Math.max(0,c.dxMax);
+for(let pb=Math.ceil(c.pbMin*2)/2;pb<=c.pbMax+1e-9;pb+=.5)for(let dx=0;dx<=dm+1e-9;dx+=.5)for(const sg of dx?[1,-1]:[1]){const px=t.x+sg*dx,so=solids(pb,px);if(S.obs.some(o=>so.some(s=>inter(oR(o),s))))continue;const v=dx*2+Math.abs(pb-mid)*.3;if(!best||v<best.v)best={pb,px,v}}
+if(best){S.plate.b=best.pb;S.plate.x=best.px}else note=tt('No hay posición de la placa sin choques con esta tele a esta altura. Prueba a subir la tele unos centímetros, otro soporte o mover los enchufes.','No hi ha cap posició de la placa sense xocs amb esta tele a esta altura. Prova a pujar la tele uns centímetres, un altre suport o moure els endolls.');update()}
+function cfgText(){const o=JSON.parse(JSON.stringify(Object.assign({},S,{site:Object.assign({},S.site,{img:$('expImg').checked?S.site.img:null})})));o.app='plano-tv';o.exported=today();return JSON.stringify(o)}
+function importCfg(txt){let o;try{o=JSON.parse(String(txt).trim())}catch(e){$('cfgMsg').textContent=tt('El texto no es una configuración válida.','El text no és una configuració vàlida.');return}
+if(!o||!Array.isArray(o.models)||!o.tv||!o.plate){$('cfgMsg').textContent=tt('Falta información: no parece una configuración de este plano.',"Falta informació: no pareix una configuració d'este plànol.");return}
+delete o.app;delete o.exported;o.ui=Object.assign({},o.ui,{lang:LANG});const img=o.site&&o.site.img;if(o.site)o.site.img=null;
+try{localStorage.setItem(KEY,JSON.stringify(o));localStorage.setItem(KEY+'i',img||(S.site&&S.site.img)||'');location.reload();return}catch(e){}
+S=Object.assign(JSON.parse(JSON.stringify(DEF)),o);if(S.site)S.site.img=img||null;S.k=S.mounts[S.mi||0];forms();applyView();update();$('cfgMsg').textContent=tt('Configuración importada.','Configuració importada.')}
+const panel=$('panel');
+panel.addEventListener('input',e=>{const el=e.target;if(!el.dataset.p)return;let v=el.value;if(el.type==='number'||el.type==='range'||el.dataset.num!==undefined){v=parseFloat(String(v).replace(',','.'));if(!isFinite(v))return}setP(el.dataset.p,v);if(el.dataset.p==='m.vb')delete S.models[S.tv.active].vbEst;note='';draw();RES();save();if(el.dataset.p==='m.name'||/^m\.(w|h|vw|vh)$/.test(el.dataset.p)){const sp=document.querySelector('.mod.on .sp'),nm=document.querySelector('.mod.on .nm'),M=S.models[S.tv.active];if(sp)sp.textContent=`${f(M.w)}×${f(M.h)} cm · VESA ${f(M.vw*10)}×${f(M.vh*10)}`;if(nm)nm.textContent=M.name}});
+panel.addEventListener('change',e=>{const el=e.target,a=el.dataset.act,i=+el.dataset.i;if(el.id==='cfgFile'&&el.files&&el.files[0]){const fr=new FileReader();fr.onload=()=>importCfg(fr.result);fr.readAsText(el.files[0]);el.value='';return}if(el.id==='siteImg'&&el.files&&el.files[0]){const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const g=planGeo();S.site.img=fr.result;S.site.ia=im.naturalHeight/im.naturalWidth;S.site.ix=(g.outer[0][0]+g.outer[3][0])/2;S.site.iy=(g.outer[0][1]+g.outer[3][1])/2;S.ui.smode='map';forms();update()};im.src=fr.result};fr.readAsDataURL(el.files[0]);return}if(a==='show'){S.tv.show=el.checked;update()}else if(a==='active'){S.tv.active=i;note='';forms();update()}else if(a==='ghost'){S.models[i].ghost=el.checked;update()}else if(a==='furn'){S.furn.show=el.checked;update()}else if(a==='mount'){S.mi=+el.value;S.k=S.mounts[S.mi];note='';forms();autoPlate()}});
+panel.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const a=b.dataset.act,i=+b.dataset.i;
+if(a==='auto')return autoPlate();
+if(a==='sens')return sensStart();
+if(a==='sensGo')return sensGo();
+if(a==='sensX'){sensStop();G.sens=null;return floorForm()}
+if(a==='tape'){S.floor.src='tape';floorForm();return update()}
+if(a==='floor'){S.floor.st=b.dataset.m;if(G.sens&&!G.sens.step)G.sens=null;forms();update();const nb=$(b.id);if(nb)nb.focus();return}
+if(a==='center'&&S.obs.length){const l=Math.min(...S.obs.map(o=>o.x-o.w/2)),r=Math.max(...S.obs.map(o=>o.x+o.w/2));S.tv.x=Math.round((l+r))/2;return update()}
+if(a==='addm'){const m=JSON.parse(JSON.stringify(S.models[S.tv.active]));m.name=tt('Nuevo modelo','Model nou');m.ghost=false;S.models.push(m);S.tv.active=S.models.length-1;forms();return update()}
+if(a==='delm'){if(S.models.length<2){note=tt('Deja al menos un modelo.','Deixa almenys un model.');return update()}S.models.splice(i,1);if(S.tv.active>=i&&S.tv.active>0)S.tv.active--;forms();return update()}
+if(a==='fitwall'){S.wall.w=Math.round(planGeo().L);return update()}
+if(a==='d21'){S.light.date=new Date().getFullYear()+'-'+b.dataset.d;forms();return update()}
+if(a==='anim'){if(G.anim){clearInterval(G.anim);G.anim=0;b.textContent=tt('Animar el día','Animar el dia');return}b.textContent=tt('Parar','Parar');S.light.hour=6;G.anim=setInterval(()=>{S.light.hour+=0.25;if(S.light.hour>22){clearInterval(G.anim);G.anim=0;const bb=$('bAnim');if(bb)bb.textContent=tt('Animar el día','Animar el dia');S.light.hour=16}draw();RES();sync()},150);return}
+if(a==='smode'){S.ui.smode=b.dataset.m;G.pend=null;forms();return save()}
+if(a==='delseg'){S.site.segs.splice(i,1);forms();return update()}
+if(a==='delimg'){S.site.img=null;forms();return update()}
+if(a==='resetplan'){S.plan.sofa={dx:0,dy:0};S.plan.mesa={dx:0,dy:0};S.plan.kp=[{dx:0,dy:0},{dx:0,dy:0}];return update()}
+if(a==='tvfurn'){S.tv.x=S.furn.x;return update()}
+if(a==='addk'){const m=JSON.parse(JSON.stringify(S.k));m.name=tt('Nuevo soporte','Suport nou');m.est=true;S.mounts.push(m);S.mi=S.mounts.length-1;S.k=m;forms();return autoPlate()}
+if(a==='delk'){if(S.mounts.length<2){note=tt('Deja al menos un soporte.','Deixa almenys un suport.');return update()}S.mounts.splice(S.mi,1);S.mi=Math.max(0,S.mi-1);S.k=S.mounts[S.mi];forms();return autoPlate()}
+if(a==='addo'){S.obs.push({name:tt('Obstáculo','Obstacle'),t:'box',x:S.tv.x,y:S.tv.b+20,w:10,h:10});forms();return update()}
+if(a==='delo'){S.obs.splice(i,1);forms();return update()}
+if(a==='exp'||a==='expShow'){const txt=cfgText();$('cfgTxt').value=txt;if(a==='expShow'){$('cfgTxt').select();$('cfgMsg').textContent=tt('Texto listo: cópialo y guárdalo donde quieras (una nota, un correo…).',"Text preparat: copia'l i guarda'l on vulgues (una nota, un correu…).");return}try{navigator.clipboard.writeText(txt).then(()=>{$('cfgMsg').textContent=tt(`Configuración copiada (${Math.round(txt.length/1024)} KB). Pégala en una nota o un correo para guardarla.`,`Configuració copiada (${Math.round(txt.length/1024)} KB). Apega-la en una nota o un correu per a guardar-la.`)},()=>{$('cfgTxt').select();$('cfgMsg').textContent=tt('No se pudo copiar automáticamente: el texto está en el cuadro, cópialo a mano.',"No s'ha pogut copiar automàticament: el text és al quadre, copia'l a mà.")})}catch(err){$('cfgTxt').select();$('cfgMsg').textContent=tt('No se pudo copiar automáticamente: el texto está en el cuadro, cópialo a mano.',"No s'ha pogut copiar automàticament: el text és al quadre, copia'l a mà.")}return}
+if(a==='imp'){return importCfg($('cfgTxt').value)}
+if(a==='copy'){const c=calc(),M=c.M;const txt=tt(`La tele donde toca · ${M.name}\nBorde inferior de la pantalla: ${f(c.tvB)} cm · centro ${f(c.tvC)} cm · borde superior ${f(c.tvT)} cm\nTele: borde izquierdo a ${f(c.tvL)} cm de la pared izquierda, borde derecho a ${f(S.wall.w-c.tvR)} cm de la pared derecha (centro a ${f(S.tv.x)} cm)${S.furn.show?`\nMueble ${f(S.furn.w)} × ${f(S.furn.h)} cm, de ${f(S.furn.x-S.furn.w/2)} a ${f(S.furn.x+S.furn.w/2)} cm desde la pared izquierda; hueco hasta la tele ${f(c.tvB-S.furn.h)} cm`:''}\nAgujeros VESA a ${f(c.vB)} y ${f(c.vT)} cm del suelo\nSoporte: ${S.k.name} (${f(S.k.depth)} cm de la pared)\nPlaca del soporte: borde inferior ${f(c.pb)} cm, borde superior ${f(c.pt)} cm, centro a ${f(S.plate.x)} cm y borde izquierdo a ${f(c.pL)} cm de la pared izquierda\nDistancia D (raíl superior a borde inferior de la tele): ${f(c.D)} cm`,`La tele on toca · ${M.name}\nVora inferior de la pantalla: ${f(c.tvB)} cm · centre ${f(c.tvC)} cm · vora superior ${f(c.tvT)} cm\nTele: vora esquerra a ${f(c.tvL)} cm de la paret esquerra, vora dreta a ${f(S.wall.w-c.tvR)} cm de la paret dreta (centre a ${f(S.tv.x)} cm)${S.furn.show?`\nMoble ${f(S.furn.w)} × ${f(S.furn.h)} cm, de ${f(S.furn.x-S.furn.w/2)} a ${f(S.furn.x+S.furn.w/2)} cm des de la paret esquerra; buit fins a la tele ${f(c.tvB-S.furn.h)} cm`:''}\nForats VESA a ${f(c.vB)} i ${f(c.vT)} cm del terra\nSuport: ${S.k.name} (${f(S.k.depth)} cm de la paret)\nPlaca del suport: vora inferior ${f(c.pb)} cm, vora superior ${f(c.pt)} cm, centre a ${f(S.plate.x)} cm i vora esquerra a ${f(c.pL)} cm de la paret esquerra\nDistància D (rail superior a vora inferior de la tele): ${f(c.D)} cm`)+flTxt(c);
+try{navigator.clipboard.writeText(txt).then(()=>{b.textContent=tt('Copiado','Copiat');setTimeout(()=>b.textContent=tt('Copiar resumen','Copiar el resum'),1500)},()=>{b.textContent=tt('No se pudo copiar',"No s'ha pogut copiar")})}catch(err){b.textContent=tt('No se pudo copiar',"No s'ha pogut copiar")}return}
+if(a==='reset'){if(!resetArm){resetArm=true;b.textContent=tt('¿Seguro? Pulsa otra vez','Segur? Prem una altra vegada');setTimeout(()=>{resetArm=false;b.textContent=tt('Restablecer','Restablir')},3000);return}resetArm=false;b.textContent=tt('Restablecer','Restablir');S=JSON.parse(JSON.stringify(DEF));S.ui.lang=LANG;S.light.date=today();S.k=S.mounts[0];note='';forms();autoPlate()}});
+svg.addEventListener('pointerdown',e=>{if(S.ui.view==='site')return siteDown(e);const g=e.target.closest('[data-drag]');if(!g)return;
+if(g.dataset.drag.startsWith('pl-')){const id=g.dataset.drag.slice(3),pg=planGeo(),o=id==='sofa'?S.plan.sofa:id==='mesa'?S.plan.mesa:id[0]==='k'?S.plan.kp[+id.slice(1)]:null;drag={plan:id,o,sx:e.clientX,sy:e.clientY,x0:o?o.dx:pg.tvX,y0:o?o.dy:0,L:pg.L};svg.setPointerCapture(e.pointerId);e.preventDefault();return}const id=g.dataset.drag,o=id==='tv'?S.tv:id==='plate'?S.plate:id==='furn'?S.furn:S.obs[+id.slice(1)];if(!o)return;const isB=id==='tv'||id==='plate';drag={id,o,isB,sx:e.clientX,sy:e.clientY,x0:o.x,y0:isB?o.b:o.y};svg.setPointerCapture(e.pointerId);e.preventDefault()});
+svg.addEventListener('pointermove',e=>{if(S.ui.view==='site')return siteMove(e);if(!drag)return;
+if(drag.plan){const qx=e.clientX-drag.sx,qy=e.clientY-drag.sy,ca=Math.cos(G.rot||0),sa=Math.sin(G.rot||0),dx=(qx*ca+qy*sa)/G.pk,dy=-(-qx*sa+qy*ca)/G.pk,sn=v=>Math.round(v*2)/2;if(drag.o){drag.o.dx=sn(drag.x0+dx);drag.o.dy=sn(drag.y0+dy)}else{const px=Math.min(drag.L,Math.max(0,drag.x0+dx));S.tv.x=sn(S.wall.w*(1-px/drag.L))}draw();RES();sync();return}const sn=v=>Math.round(v*2)/2,dx=(e.clientX-drag.sx)/G.sc,dy=-(e.clientY-drag.sy)/G.sc;if(!S.ui.lockX)drag.o.x=sn(drag.x0+dx);if(drag.id!=='furn'&&!S.ui.lockY){if(drag.isB)drag.o.b=sn(drag.y0+dy);else drag.o.y=sn(drag.y0+dy)}note='';draw();RES();sync()});
+const end=()=>{if(drag){drag=null;save()}};
+svg.addEventListener('pointerup',e=>{if(S.ui.view==='site')return siteUp(e);end()});
+svg.addEventListener('wheel',e=>{if(S.ui.view!=='site')return;e.preventDefault();const r=svg.getBoundingClientRect();zoomBy(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('zIn').addEventListener('click',()=>zoomBy(1.4));$('zOut').addEventListener('click',()=>zoomBy(1/1.4));$('zFit').addEventListener('click',()=>{G.sv={z:1,px:0,py:0};draw()});svg.addEventListener('pointercancel',e=>{if(S.ui.view==='site')return siteUp(e,true);end()});
+$('northUp').checked=!!S.ui.northUp;$('northUp').addEventListener('change',e=>{S.ui.northUp=e.target.checked;save();draw()});
+$('lockX').checked=!!S.ui.lockX;$('lockY').checked=!!S.ui.lockY;
+$('lockX').addEventListener('change',e=>{S.ui.lockX=e.target.checked;save()});$('lockY').addEventListener('change',e=>{S.ui.lockY=e.target.checked;save()});
+for(const b of document.querySelectorAll('.tab'))b.addEventListener('click',()=>setView(b.dataset.view));
+const DEFN=[['Paso de cables','Pas de cables'],['Enchufes','Endolls'],['Obstáculo','Obstacle'],['Nuevo modelo','Model nou'],['Nuevo soporte','Suport nou']];
+function applyLang(){const va=LANG==='va',de=document.documentElement;de.lang=va?'ca-ES-valencia':'es';document.title=va?'La tele on toca':'La tele donde toca';
+DIRS.forEach((d,i)=>d[0]=DIRN[LANG][i]);
+for(const el of document.querySelectorAll('[data-va]')){if(el.dataset.es===undefined)el.dataset.es=el.innerHTML;el.innerHTML=va?el.dataset.va:el.dataset.es}
+for(const el of document.querySelectorAll('[data-va-al]')){if(el.dataset.esAl===undefined)el.dataset.esAl=el.getAttribute('aria-label');el.setAttribute('aria-label',va?el.dataset.vaAl:el.dataset.esAl)}
+for(const el of document.querySelectorAll('[data-va-ph]')){if(el.dataset.esPh===undefined)el.dataset.esPh=el.placeholder;el.placeholder=va?el.dataset.vaPh:el.dataset.esPh}
+for(const b of document.querySelectorAll('.lb'))b.setAttribute('aria-pressed',b.dataset.lang===LANG)}
+function setLang(l){if(l===LANG)return;const from=LANG==='va'?1:0,to=1-from;LANG=S.ui.lang=l;
+for(const o of [...S.obs,...S.models,...S.mounts]){const d=DEFN.find(d=>d[from]===o.name);if(d)o.name=d[to]}
+note='';$('cfgMsg').textContent='';resetArm=false;applyLang();forms();applyView();update()}
+for(const b of document.querySelectorAll('.lb'))b.addEventListener('click',()=>setLang(b.dataset.lang));
+const CATM=CAT.map(r=>({b:r[0],t:r[1],code:r[2],in:r[3],w:r[4],h:r[5],d:r[6],kg:r[7],vw:r[8],vh:r[9],id:r[10]}));
+const IC_ID={w:12576,h:12574,d:12577,kg:12573,vesa:4037,diag:944};
+function fitTxt(t,n){n=Math.max(4,Math.floor(n));return t.length>n?t.slice(0,n-1)+'…':t}
+const vbGuess=m=>Math.max(2,Math.round((m.h-m.vh)/2*2)/2);
+function icWarn(m){const a=[];if(!(m.kg>0))a.push(tt('Icecat no da el peso: ponlo a mano.','Icecat no dona el pes: posa-ho a mà.'));if(m.vh>m.vw)a.push(tt(`VESA ${f(m.vw*10)}×${f(m.vh*10)}: más alto que ancho, puede estar al revés.`,`VESA ${f(m.vw*10)}×${f(m.vh*10)}: més alt que ample, pot estar al revés.`));if(m.vw>m.w*.8||m.vh>m.h*.8)a.push(tt('El VESA parece demasiado grande para esta pantalla.','El VESA pareix massa gran per a esta pantalla.'));return a}
+function specHTML(m){const w=icWarn(m);return`<div class="pkres"><b>${esc(m.b+' '+m.t)} · ${esc(m.code)}</b><span>${f(m.w)} × ${f(m.h)} cm · ${tt('fondo','fondària')} ${f(m.d)} cm</span><span>VESA ${f(m.vw*10)} × ${f(m.vh*10)} mm · ${m.kg>0?f(m.kg)+' kg':tt('peso sin dato','pes sense dada')}</span>${w.map(x=>`<span class="pkw">${esc(x)}</span>`).join('')}</div>`}
+function pickHTML(){const P=G.pick,br=[...new Set(CATM.map(m=>m.b))].sort(),ofB=CATM.filter(m=>m.b===P.b),ins=[...new Set(ofB.map(m=>m.in))].sort((a,b)=>a-b),list=ofB.filter(m=>!P.in||m.in===P.in),sel=CATM.find(m=>m.id===P.id&&list.includes(m)),I=G.ic;
+return`<h3 class="pkh">${tt('Añadir una tele','Afegir una tele')}</h3><div class="pkf"><label class="f"><span>${tt('Marca','Marca')}</span><select id="pkB" data-pk="b"><option value="">${tt('Elige…','Tria…')}</option>${br.map(b=>`<option${b===P.b?' selected':''}>${esc(b)}</option>`).join('')}</select></label><label class="f"><span>${tt('Pulgadas','Polzades')}</span><select id="pkI" data-pk="in"${P.b?'':' disabled'}><option value="0">${tt('Todas','Totes')}</option>${ins.map(n=>`<option value="${n}"${n===P.in?' selected':''}>${n}"</option>`).join('')}</select></label><label class="f pkm"><span>${tt('Modelo','Model')}${P.b?` <em>(${list.length})</em>`:''}</span><select id="pkM" data-pk="id"${P.b?'':' disabled'}><option value="0">${P.b?tt('Elige el modelo…','Tria el model…'):tt('Elige antes la marca','Tria abans la marca')}</option>${list.map(m=>`<option value="${m.id}"${sel===m?' selected':''}>${m.in}" · ${esc(m.t)} · ${esc(m.code)}</option>`).join('')}</select></label></div>
+${sel?specHTML(sel)+`<div class="row"><button class="btn pri" data-pk="add" id="pkAdd">${tt('Añadir y usar esta tele','Afegir i usar esta tele')}</button></div>`:''}
+<details class="pkd"${I.open?' open':''}><summary>${tt('¿No está? Búscala en Icecat por código o EAN','No hi és? Busca-la en Icecat pel codi o l\'EAN')}</summary><div class="pkf" style="margin-top:10px"><label class="f"><span>${tt('Marca','Marca')}</span><input id="icB" list="icBL" value="${esc(I.b||P.b||'')}" autocomplete="off"><datalist id="icBL">${['LG','Samsung','Hisense','Philips','TCL','Xiaomi','Panasonic','Sharp','Toshiba','Grundig','Metz','Thomson'].map(b=>`<option value="${b}">`).join('')}</datalist></label><label class="f pkm"><span>${tt('Código del modelo o EAN','Codi del model o EAN')}</span><input id="icC" value="${esc(I.c||'')}" placeholder="65QNED86B6B" autocomplete="off" autocapitalize="characters"></label></div>
+<div class="row"><button class="btn" data-pk="ic" id="icGo"${I.st==='busy'?' disabled':''}>${I.st==='busy'?tt('Buscando…','Buscant…'):tt('Buscar en Icecat','Buscar en Icecat')}</button></div>
+<p class="small" role="status" id="icMsg">${esc(I.msg||'')}</p>${I.r?specHTML(I.r)+`<div class="row"><button class="btn pri" data-pk="icadd" id="icAdd">${tt('Añadir y usar esta tele','Afegir i usar esta tele')}</button></div>`:''}
+<label class="f" style="margin-top:12px"><span>${tt('Usuario de Open Icecat (registro gratuito)','Usuari d\'Open Icecat (registre gratuït)')}</span><input id="icU" value="${esc(S.ui.icu||'')}" placeholder="openicecat-live" autocomplete="off"></label><p class="small">${tt('Sin usuario se usa la cuenta de pruebas de Icecat. El código está en la ficha de la tienda o en la etiqueta de la caja; el EAN es el código de barras de 13 cifras.','Sense usuari s\'usa el compte de proves d\'Icecat. El codi està en la fitxa de la botiga o en l\'etiqueta de la caixa; l\'EAN és el codi de barres de 13 xifres.')}</p></details>
+<p class="small">${tt('Medidas sin peana, peso y VESA de <a href="https://icecat.biz" target="_blank" rel="noopener">Open Icecat</a>, tal cual, sin garantía. Icecat no da la altura de los agujeros VESA: la app los pone centrados hasta que la midas en el manual.','Mesures sense peu, pes i VESA d\'<a href="https://icecat.biz" target="_blank" rel="noopener">Open Icecat</a>, tal qual, sense garantia. Icecat no dona l\'altura dels forats VESA: l\'app els posa centrats fins que la mesures en el manual.')}</p>`}
+function pickDraw(focus){const el=$('pick');if(!el)return;el.innerHTML=pickHTML();if(focus){const n=$(focus);if(n)n.focus()}}
+function addModel(m){const code=m.code.toUpperCase().split('.')[0];let i=S.models.findIndex(x=>x.iid===m.id||x.name.toUpperCase().replace(/\s/g,'').includes(code));
+if(i>=0){const x=S.models[i],d=[];const cmp=(k,l,u,mul=1)=>{if(m[k]>0&&Math.abs(x[k]-m[k])>=.5/mul)d.push(`${l} ${f(x[k]*mul)} → ${f(m[k]*mul)}${u}`)};cmp('w',tt('ancho','amplària'),' cm');cmp('h',tt('alto','alçària'),' cm');if(m.vw>0&&(Math.abs(x.vw-m.vw)>=.05||Math.abs(x.vh-m.vh)>=.05))d.push(`VESA ${f(x.vw*10)}×${f(x.vh*10)} → ${f(m.vw*10)}×${f(m.vh*10)} mm`);cmp('kg',tt('peso','pes'),' kg');
+note=tt('Esta tele ya estaba en tu lista; la dejo con tus medidas.','Esta tele ja estava en la teua llista; la deixe amb les teues mesures.')+(d.length?' '+tt('Icecat dice otra cosa: ','Icecat diu una altra cosa: ')+d.join(', ')+'. '+tt('Compruébalo en el manual.','Comprova-ho en el manual.'):'')}
+else{S.models.push({name:`${m.b} ${m.code}`,w:m.w,h:m.h,vw:m.vw,vh:m.vh,vb:vbGuess(m),kg:m.kg>0?m.kg:0,ghost:false,src:'icecat',iid:m.id,vbEst:true});i=S.models.length-1;note=''}
+S.tv.active=i;forms();update();const b=$('pick');if(b)b.scrollIntoView({block:'nearest'})}
+function icParse(j){const d=j&&j.data;if(!d||!d.GeneralInfo)return null;const g=d.GeneralInfo,F={};(d.FeaturesGroups||[]).forEach(G=>(G.Features||[]).forEach(x=>{if(x&&x.Feature)F[x.Feature.ID]=x}));
+const v=id=>{const x=F[id];return x?parseFloat(String(x.Value).replace(',','.')):NaN},title=String(g.Title||'');let kg=v(IC_ID.kg);const ku=F[IC_ID.kg]&&F[IC_ID.kg].Feature.Measure&&F[IC_ID.kg].Feature.Measure.Signs?String(F[IC_ID.kg].Feature.Measure.Signs._||''):'';if(ku==='g'||kg>300)kg/=1000;
+const ve=String(F[IC_ID.vesa]?F[IC_ID.vesa].Value:'').match(/(\d+)\s*[x×]\s*(\d+)/i),inch=v(IC_ID.diag)||+(title.match(/\((\d{2,3})"\)/)||[])[1]||0;
+const m={b:String(g.Brand||''),t:String((g.ProductFamily&&g.ProductFamily.Value)||(g.ProductSeries&&g.ProductSeries.Value)||''),code:String(g.ProductName||g.BrandPartCode||''),in:Math.round(inch),w:v(IC_ID.w)/10,h:v(IC_ID.h)/10,d:v(IC_ID.d)/10,kg:isFinite(kg)?Math.round(kg*10)/10:0,vw:ve?+ve[1]/10:0,vh:ve?+ve[2]/10:0,id:+g.IcecatId||0};
+if(!(m.w>0&&m.h>0))return{err:tt('Icecat tiene este modelo pero sin medidas sin peana.','Icecat té este model però sense mesures sense peu.')};if(!(m.vw>0))return{err:tt('Icecat tiene este modelo pero sin medidas VESA.','Icecat té este model però sense mesures VESA.')};return m}
+async function icSearch(){const I=G.ic,b=$('icB').value.trim(),c=$('icC').value.trim().toUpperCase().replace(/\s/g,'');I.b=b;I.c=c;I.r=null;I.open=true;
+if(!c){I.msg=tt('Escribe el código del modelo o el EAN.','Escriu el codi del model o l\'EAN.');return pickDraw('icC')}
+if(!/^\d{8,14}$/.test(c)&&!b){I.msg=tt('Con el código hace falta la marca.','Amb el codi cal la marca.');return pickDraw('icB')}
+const base='https://live.icecat.biz/api?lang=ES&content=generalinfo,featuregroups&shopname='+encodeURIComponent(S.ui.icu||'openicecat-live')+'&',e=encodeURIComponent,q=[];
+if(/^\d{8,14}$/.test(c))q.push('GTIN='+c);else{q.push(`Brand=${e(b)}&ProductCode=${e(c)}`);if(!c.includes('.'))q.push(`Brand=${e(b)}&ProductCode=${e(c+'.AEU')}`);if(c.includes('.'))q.push(`Brand=${e(b)}&ProductCode=${e(c.split('.')[0])}`)}
+I.st='busy';I.msg='';pickDraw('icGo');let net=0,full=0,res=null;
+for(const s of q){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000),r=await fetch(base+s,{signal:ac.signal});clearTimeout(to);if(r.ok){res=icParse(await r.json());if(res)break}else if(r.status===403)full=1}catch(x){net++}}
+I.st='';if(res&&!res.err){I.r=res;I.msg=tt('Encontrada. Revisa las medidas antes de añadirla.','Trobada. Revisa les mesures abans d\'afegir-la.')}
+else if(res&&res.err)I.msg=res.err;
+else if(net===q.length)I.msg=tt('No se puede conectar con Icecat desde aquí. En la vista previa de Claude las conexiones externas están bloqueadas; la búsqueda funciona en la versión web de la app. Mientras, usa el catálogo o pon las medidas a mano.','No es pot connectar amb Icecat des d\'ací. En la vista prèvia de Claude les connexions externes estan bloquejades; la busca funciona en la versió web de l\'app. Mentrestant, usa el catàleg o posa les mesures a mà.');
+else if(full)I.msg=tt('Esta marca no está en la parte gratuita de Icecat (pasa con Sony). Pon las medidas a mano con «Añadir modelo».','Esta marca no està en la part gratuïta d\'Icecat (passa amb Sony). Posa les mesures a mà amb «Afegir un model».');
+else I.msg=tt('Icecat no encuentra ese modelo. Prueba con el EAN de la ficha de la tienda o revisa el código.','Icecat no troba eixe model. Prova amb l\'EAN de la fitxa de la botiga o revisa el codi.');
+pickDraw('icMsg')}
+panel.addEventListener('change',e=>{const el=e.target,k=el.dataset.pk;if(!k)return;e.stopImmediatePropagation();const P=G.pick;
+if(k==='b'){P.b=el.value;P.in=0;P.id=0;const ofB=CATM.filter(m=>m.b===P.b);if(ofB.length===1)P.id=ofB[0].id}else if(k==='in'){P.in=+el.value;P.id=0;const l=CATM.filter(m=>m.b===P.b&&(!P.in||m.in===P.in));if(l.length===1)P.id=l[0].id}else if(k==='id')P.id=+el.value;pickDraw(el.id)},true);
+panel.addEventListener('input',e=>{const el=e.target;if(el.id==='icU'){e.stopImmediatePropagation();S.ui.icu=el.value.trim();save()}else if(el.id==='icB'||el.id==='icC')e.stopImmediatePropagation()},true);
+panel.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='icC'||e.target.id==='icB')){e.preventDefault();icSearch()}});
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b||b.tagName!=='BUTTON')return;const k=b.dataset.pk;
+if(k==='add'){const m=CATM.find(m=>m.id===G.pick.id);if(m)addModel(m)}else if(k==='ic')icSearch();else if(k==='icadd'&&G.ic.r){addModel(G.ic.r);G.ic.r=null;G.ic.msg='';pickDraw()}});
+panel.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('pkd'))G.ic.open=e.target.open},true);
+
+applyLang();
+const ro=new ResizeObserver(draw);ro.observe(svg);
+forms();
+applyView();
+if(fresh)autoPlate();else update();
+}
+</script>
+</body>
+</html>
